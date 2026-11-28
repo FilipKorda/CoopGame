@@ -136,7 +136,8 @@ namespace CoopGame
             var target = targeting.CurrentTarget;
             var graspable = target != null ? target.Graspable : null;
             if (graspable == null || graspable.IsHeld) return;
-            if ((graspable.NearestSocketPosition(transform.position) - transform.position).sqrMagnitude > grabRange * grabRange) return;
+            float reach = graspable.GrabRange(grabRange);
+            if ((graspable.NearestSocketPosition(transform.position) - transform.position).sqrMagnitude > reach * reach) return;
 
             requested = graspable;
             requestTime = Time.time;
@@ -188,7 +189,7 @@ namespace CoopGame
             if (!targetRef.TryGet(out Graspable graspable) || !graspable.isActiveAndEnabled) return;
             if (health != null && !health.IsAlive) return;
             // Generous range check: the server sees the owner's position slightly late.
-            float range = grabRange + 3f;
+            float range = graspable.GrabRange(grabRange) + 3f;
             if ((graspable.NearestSocketPosition(transform.position) - transform.position).sqrMagnitude > range * range) return;
             graspable.ServerTryGrab(OwnerClientId);
         }
