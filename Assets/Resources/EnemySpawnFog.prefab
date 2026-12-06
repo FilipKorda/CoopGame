@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6582150432098597228
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1785011894178919045}
+  - component: {fileID: 6401554122575745313}
+  m_Layer: 0
+  m_Name: EnemySpawnFog
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1785011894178919045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6582150432098597228}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6401554122575745313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6582150432098597228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e991df0b04cca534c8e75f1a3d442e3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.SpawnFogEffect
+  puffMesh: {fileID: 4300000, guid: 4f2a5666247293f42ab933bc4ff0276c, type: 2}
+  materials:
+  - {fileID: 2100000, guid: c29b5d194a3f13c4bb7bbfc2d0da839d, type: 2}
+  - {fileID: 2100000, guid: d12cf176d5cba014cafad29936c597e8, type: 2}
+  - {fileID: 2100000, guid: 4738d788da087574cac6092e8957b30c, type: 2}
+  weights:
+  - 0.4
+  - 0.27
+  - 0.33
+  puffCount: 66
+  dropHeight: 11
+  beamRadius: 0.45
+  emitShare: 0.5
+  fallShare: 0.42
+  puffSize: {x: 0.6, y: 1.05}
+  spreadRadius: {x: 0.9, y: 2.3}
+  dissolve: 1

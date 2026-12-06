@@ -29,6 +29,7 @@ Shader "CoopGame/Stylized Low Poly"
         _CheckerColor ("Checker Tint (every other tile)", Color) = (1, 1, 1, 1)
         [Toggle] _Unlit ("Glow (unlit, for flames and gems)", Float) = 0
         _EmissionBoost ("Glow Brightness", Range(0, 8)) = 2.5
+        _UnlitTint ("Glow: Multiply By Tint (0 = vertex colours only)", Range(0, 1)) = 0
     }
     SubShader
     {
@@ -55,7 +56,7 @@ Shader "CoopGame/Stylized Low Poly"
                 half4 _BaseColor, _ShadowColor, _TopTint, _BottomTint, _RimColor, _GroutColor, _CheckerColor;
                 float _TileSize, _TileAspect, _BrickOffset, _GroutWidth; half _TileVariation, _Shine;
                 half _RampSoftness, _AmbientStrength, _Gloss, _SpecStrength, _RimStrength, _Unlit, _EmissionBoost, _MetalGlow;
-                float _GradBottom, _GradTop;
+                float _GradBottom, _GradTop; half _UnlitTint;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; half4 color : COLOR; };
@@ -76,7 +77,7 @@ Shader "CoopGame/Stylized Low Poly"
 
             half4 frag(Varyings i) : SV_Target
             {
-                if (_Unlit > 0.5) return half4(MixFog(i.color.rgb * _EmissionBoost, i.fog), 1);
+                if (_Unlit > 0.5) return half4(MixFog(i.color.rgb * lerp(1, _BaseColor.rgb, _UnlitTint) * _EmissionBoost, i.fog), 1);
                 float3 n = normalize(i.normalWS);
                 float3 viewDir = GetWorldSpaceNormalizeViewDir(i.positionWS);
                 half g = saturate((i.positionWS.y - _GradBottom) / max(0.01, _GradTop - _GradBottom));

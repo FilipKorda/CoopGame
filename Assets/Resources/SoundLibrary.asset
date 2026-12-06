@@ -1,0 +1,840 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc6eeb6fcb4b5644a66e62b02c0a68c, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.SoundLibrary
+  menuScene: MainMenu
+  menuMusic: {fileID: 8300000, guid: 9af9fc612d1ecc0499416e30a271ffdb, type: 3}
+  levelMusic: {fileID: 8300000, guid: db5c326d405a6b34987032d28b588c04, type: 3}
+  sceneMusic: []
+  musicGain: 0.7
+  crossFade: 1.5
+  ui:
+  - sound: 0
+    clip: {fileID: 8300000, guid: 673518cb27adbec49ad7a0dd7e021923, type: 3}
+    volume: 0.55
+    pitchJitter: 0.06
+  - sound: 1
+    clip: {fileID: 8300000, guid: dd098af9f402cba4b8ccedae6cf9cb88, type: 3}
+    volume: 0.9
+    pitchJitter: 0.03
+  - sound: 2
+    clip: {fileID: 8300000, guid: ffd2fe65aa7dec64abbd6788e35c1dab, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - sound: 3
+    clip: {fileID: 8300000, guid: aefb3c7222e740c4090f9f67429fc6ec, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+  - sound: 4
+    clip: {fileID: 8300000, guid: aeef8aeec8e6d4c49a395e7f8f34b24a, type: 3}
+    volume: 0.45
+    pitchJitter: 0.04
+  - sound: 5
+    clip: {fileID: 8300000, guid: ac57f2ffc7e5a6f40ad00f29d9a32cf0, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - sound: 6
+    clip: {fileID: 8300000, guid: ce09d4c9776d19948a2cf4bd976d435b, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  - sound: 7
+    clip: {fileID: 8300000, guid: 14e6f88ba99b13e43bb5e828c990d752, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+  - sound: 8
+    clip: {fileID: 8300000, guid: 38b6b5a62400dbb4ab326979d13f92c9, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  uiGain: 0.8
+  impacts:
+  - sound: 0
+    clip: {fileID: 8300000, guid: 31865f43d8aeca0489958819effee6f7, type: 3}
+    volume: 0.9
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 1
+    clip: {fileID: 8300000, guid: ee5893a5e7f426244a61b8f10d2f1e01, type: 3}
+    volume: 1
+    pitchJitter: 0.05
+    maxDistance: 50
+  - sound: 2
+    clip: {fileID: 8300000, guid: f33959fcc22a43147a3bbba88f044f8c, type: 3}
+    volume: 0.7
+    pitchJitter: 0.1
+    maxDistance: 35
+  - sound: 3
+    clip: {fileID: 8300000, guid: 9558a1056f80be64098684c86d96f3de, type: 3}
+    volume: 0.7
+    pitchJitter: 0.12
+    maxDistance: 40
+  - sound: 4
+    clip: {fileID: 8300000, guid: f9c6c159672c3634599c99c79967800e, type: 3}
+    volume: 0.5
+    pitchJitter: 0.15
+    maxDistance: 40
+  - sound: 5
+    clip: {fileID: 8300000, guid: 8c9548a926488da4ca0f2e11e9c04305, type: 3}
+    volume: 0.85
+    pitchJitter: 0.08
+    maxDistance: 40
+  - sound: 6
+    clip: {fileID: 8300000, guid: 0fbd8f57fd29d5c41b1443ca92468ebe, type: 3}
+    volume: 0.75
+    pitchJitter: 0.08
+    maxDistance: 40
+  - sound: 7
+    clip: {fileID: 8300000, guid: f8526265c3346164eb0ba6125432e81c, type: 3}
+    volume: 1
+    pitchJitter: 0.1
+    maxDistance: 90
+  - sound: 8
+    clip: {fileID: 8300000, guid: af2757ede4ed1b1489fea1448120f2c5, type: 3}
+    volume: 0.5
+    pitchJitter: 0.12
+    maxDistance: 30
+  - sound: 9
+    clip: {fileID: 8300000, guid: 7dc85ccf37a9f534cbe2ac8ed8f428c3, type: 3}
+    volume: 0.9
+    pitchJitter: 0.06
+    maxDistance: 45
+  - sound: 10
+    clip: {fileID: 8300000, guid: 9b7fe638b56ac014fb4d845e26d5c868, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 40
+  - sound: 11
+    clip: {fileID: 8300000, guid: 132cd3fcf7c58ef4791c145e5aa6e88b, type: 3}
+    volume: 0.75
+    pitchJitter: 0.1
+    maxDistance: 35
+  - sound: 12
+    clip: {fileID: 8300000, guid: 72afcd6ff380178479d0a85d4b19e218, type: 3}
+    volume: 0.8
+    pitchJitter: 0.05
+    maxDistance: 35
+  - sound: 13
+    clip: {fileID: 8300000, guid: 081ae857f3eb244419cc47f58ac05c2c, type: 3}
+    volume: 0.6
+    pitchJitter: 0.1
+    maxDistance: 30
+  - sound: 14
+    clip: {fileID: 8300000, guid: 9ffdd1902c3ce7f42ad4458be5c4f0db, type: 3}
+    volume: 0.85
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 15
+    clip: {fileID: 8300000, guid: c95cb12ac63075a4ab550ac48b149485, type: 3}
+    volume: 0.55
+    pitchJitter: 0.1
+    maxDistance: 30
+  - sound: 16
+    clip: {fileID: 8300000, guid: 804048e581d69534c94017930fd4c93c, type: 3}
+    volume: 0.85
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 17
+    clip: {fileID: 8300000, guid: d022d8df16425934f97b8f5ad15e788b, type: 3}
+    volume: 0.6
+    pitchJitter: 0.08
+    maxDistance: 30
+  - sound: 18
+    clip: {fileID: 8300000, guid: d5f5bc12339c05d43a2109f5967de331, type: 3}
+    volume: 0.95
+    pitchJitter: 0.06
+    maxDistance: 40
+  - sound: 19
+    clip: {fileID: 8300000, guid: 3b92e06532898aa4e8aba9b929e26335, type: 3}
+    volume: 0.5
+    pitchJitter: 0.12
+    maxDistance: 25
+  - sound: 20
+    clip: {fileID: 8300000, guid: 1d897848e58c5f14397da5f43d284562, type: 3}
+    volume: 0.85
+    pitchJitter: 0.1
+    maxDistance: 35
+  - sound: 21
+    clip: {fileID: 8300000, guid: ff50731f1c924ee4eb632a0dd77b2f7c, type: 3}
+    volume: 0.5
+    pitchJitter: 0.12
+    maxDistance: 30
+  - sound: 22
+    clip: {fileID: 8300000, guid: 34b07191720d4fe448150367afae5ddc, type: 3}
+    volume: 0.85
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 23
+    clip: {fileID: 8300000, guid: 6377a41b3cd27ea49a43c20c4a545add, type: 3}
+    volume: 0.8
+    pitchJitter: 0.06
+    maxDistance: 60
+  - sound: 24
+    clip: {fileID: 8300000, guid: 3a75cf67e530b6449bc0a4eb2513ca4b, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 55
+  - sound: 25
+    clip: {fileID: 8300000, guid: 265a753fb5ec7614c9e30b6773df8831, type: 3}
+    volume: 0.9
+    pitchJitter: 0.05
+    maxDistance: 60
+  - sound: 26
+    clip: {fileID: 8300000, guid: 54d9a6efbca45c04fbdab95470a24eeb, type: 3}
+    volume: 1
+    pitchJitter: 0.06
+    maxDistance: 100
+  - sound: 27
+    clip: {fileID: 8300000, guid: ddc9576d27f0d154b9de32b7250b0628, type: 3}
+    volume: 0.5
+    pitchJitter: 0.1
+    maxDistance: 25
+  - sound: 28
+    clip: {fileID: 8300000, guid: 7280019b43ce50d4291a35d4bab69951, type: 3}
+    volume: 0.7
+    pitchJitter: 0.04
+    maxDistance: 25
+  - sound: 29
+    clip: {fileID: 8300000, guid: 4adc588082b22dd46826fbc400aec633, type: 3}
+    volume: 0.6
+    pitchJitter: 0.03
+    maxDistance: 30
+  - sound: 30
+    clip: {fileID: 8300000, guid: 0bc5c718c8df6104c85c0ba8d1be4e69, type: 3}
+    volume: 0.85
+    pitchJitter: 0.05
+    maxDistance: 40
+  - sound: 31
+    clip: {fileID: 8300000, guid: 4aebd8eeccc1d5a46a38a72f0e4b902c, type: 3}
+    volume: 0.85
+    pitchJitter: 0.1
+    maxDistance: 40
+  - sound: 32
+    clip: {fileID: 8300000, guid: 276c5ac8d2f63bf41afab6126b1b9600, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 35
+  - sound: 33
+    clip: {fileID: 8300000, guid: f61a86f0148598b41a02d417b2f94cce, type: 3}
+    volume: 0.9
+    pitchJitter: 0.06
+    maxDistance: 50
+  - sound: 34
+    clip: {fileID: 8300000, guid: 6d6d4fecaaf87f24ea821ee7f9bb3265, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 40
+  - sound: 35
+    clip: {fileID: 8300000, guid: 81eb625339d63e344b5f04692433428d, type: 3}
+    volume: 0.7
+    pitchJitter: 0.06
+    maxDistance: 25
+  - sound: 36
+    clip: {fileID: 8300000, guid: 8f0901a6ec46f9045b525c28c75eb3f3, type: 3}
+    volume: 0.5
+    pitchJitter: 0.06
+    maxDistance: 20
+  - sound: 37
+    clip: {fileID: 8300000, guid: c5c7f16645c9ccf43973cf97f1dbf3fb, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 38
+    clip: {fileID: 8300000, guid: 9046b4711da8915498c1d88d82c8bbad, type: 3}
+    volume: 0.85
+    pitchJitter: 0.05
+    maxDistance: 35
+  - sound: 39
+    clip: {fileID: 8300000, guid: 3b30a575a95bd4b47afbcd56084d8709, type: 3}
+    volume: 0.65
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 40
+    clip: {fileID: 8300000, guid: e1aa15da2d9f06d4a91883f8e083b9d3, type: 3}
+    volume: 0.6
+    pitchJitter: 0.03
+    maxDistance: 30
+  - sound: 41
+    clip: {fileID: 8300000, guid: fb86efaa7587e2e4f932eb48e30e74bc, type: 3}
+    volume: 0.9
+    pitchJitter: 0.06
+    maxDistance: 40
+  - sound: 42
+    clip: {fileID: 8300000, guid: 6d8c3c68595c7b54eb4a6b5a34937424, type: 3}
+    volume: 0.6
+    pitchJitter: 0.06
+    maxDistance: 30
+  - sound: 43
+    clip: {fileID: 8300000, guid: f1046daa8bccb624abf117c682ebb77e, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 44
+    clip: {fileID: 8300000, guid: ff1a7d6b62d685f4ea935dbcaecb3542, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 35
+  - sound: 45
+    clip: {fileID: 8300000, guid: af40497b1e1e82348aac1b5dd1c3a46a, type: 3}
+    volume: 0.8
+    pitchJitter: 0.06
+    maxDistance: 35
+  - sound: 46
+    clip: {fileID: 8300000, guid: 9e8e600eaf834fa40bb9ddcc42de1f84, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 35
+  - sound: 47
+    clip: {fileID: 8300000, guid: fe7b83f7265ec904894759c03cf73335, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 48
+    clip: {fileID: 8300000, guid: 94ddb8cb5e889934e948bc5d94558793, type: 3}
+    volume: 0.9
+    pitchJitter: 0.05
+    maxDistance: 45
+  - sound: 49
+    clip: {fileID: 8300000, guid: 1a67f1796bacb17479485aa486efb226, type: 3}
+    volume: 0.65
+    pitchJitter: 0.04
+    maxDistance: 30
+  - sound: 50
+    clip: {fileID: 8300000, guid: 32f0af02f4df6d2429d6dbbed3d8c9eb, type: 3}
+    volume: 0.85
+    pitchJitter: 0.04
+    maxDistance: 35
+  - sound: 51
+    clip: {fileID: 8300000, guid: 5a8b1719874dbc64fb12a6bc07b593af, type: 3}
+    volume: 0.75
+    pitchJitter: 0.03
+    maxDistance: 35
+  - sound: 52
+    clip: {fileID: 8300000, guid: 633835a6de304c141ac804845968b765, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 35
+  - sound: 53
+    clip: {fileID: 8300000, guid: 9d16da8a309aaba43b2e2f31eac3938a, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    maxDistance: 35
+  - sound: 54
+    clip: {fileID: 8300000, guid: b88f073628962f34c81deda176686d6e, type: 3}
+    volume: 0.8
+    pitchJitter: 0.05
+    maxDistance: 35
+  - sound: 55
+    clip: {fileID: 8300000, guid: ad2fcc5a77c974940a3e57d95557b873, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    maxDistance: 35
+  - sound: 56
+    clip: {fileID: 8300000, guid: df6fe8cdcd6c76c4e85c9ea916d5ccf9, type: 3}
+    volume: 0.75
+    pitchJitter: 0.05
+    maxDistance: 35
+  - sound: 57
+    clip: {fileID: 8300000, guid: 37d8467224ee10146afe82eb988cb3ca, type: 3}
+    volume: 1
+    pitchJitter: 0.05
+    maxDistance: 50
+  - sound: 58
+    clip: {fileID: 8300000, guid: 5c2f1c8c1d9cc0741ad7af507debff2c, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+    maxDistance: 40
+  - sound: 59
+    clip: {fileID: 8300000, guid: 372bbc58b807b734ba3911039213516c, type: 3}
+    volume: 0.9
+    pitchJitter: 0.05
+    maxDistance: 40
+  - sound: 60
+    clip: {fileID: 8300000, guid: 946d424e55e81154085615949514a00a, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 61
+    clip: {fileID: 8300000, guid: a97d499a4f68934449a0804a1f965101, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 35
+  - sound: 62
+    clip: {fileID: 8300000, guid: be417cc175901924db114c949dd49270, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 63
+    clip: {fileID: 8300000, guid: b8bb61446fa01ad46b8afbe70374c6a9, type: 3}
+    volume: 0.4
+    pitchJitter: 0
+    maxDistance: 25
+  - sound: 64
+    clip: {fileID: 8300000, guid: fa5ab7c66784df746ac44e11e03cf6b9, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 65
+    clip: {fileID: 8300000, guid: 40f34a7ce662fff45be5507655a970bf, type: 3}
+    volume: 0.8
+    pitchJitter: 0.04
+    maxDistance: 30
+  - sound: 66
+    clip: {fileID: 8300000, guid: 0eac32e4b3668854daf3a24c3e5bedc8, type: 3}
+    volume: 0.75
+    pitchJitter: 0.07
+    maxDistance: 30
+  - sound: 67
+    clip: {fileID: 8300000, guid: 5602a68f113136e40b81069e88439ba7, type: 3}
+    volume: 0.75
+    pitchJitter: 0.07
+    maxDistance: 30
+  - sound: 68
+    clip: {fileID: 8300000, guid: 2a62c483b1b409b46adf34c16caa2dc5, type: 3}
+    volume: 0.85
+    pitchJitter: 0.04
+    maxDistance: 35
+  - sound: 69
+    clip: {fileID: 8300000, guid: 1ad668adf15bd41468829a76a7bde805, type: 3}
+    volume: 0.85
+    pitchJitter: 0.04
+    maxDistance: 35
+  - sound: 70
+    clip: {fileID: 8300000, guid: f7ced944e1917384b9b4d2edf7574d21, type: 3}
+    volume: 0.4
+    pitchJitter: 0.08
+    maxDistance: 20
+  - sound: 71
+    clip: {fileID: 8300000, guid: c966d294a76965248a0e570e1d888505, type: 3}
+    volume: 0.4
+    pitchJitter: 0.08
+    maxDistance: 20
+  - sound: 72
+    clip: {fileID: 8300000, guid: d70dfc4f9473a1043b2f52b02a2e5760, type: 3}
+    volume: 0.4
+    pitchJitter: 0.08
+    maxDistance: 20
+  - sound: 73
+    clip: {fileID: 8300000, guid: 5aa68e20d2d22314291069d706a2b8d9, type: 3}
+    volume: 0.45
+    pitchJitter: 0.08
+    maxDistance: 20
+  - sound: 74
+    clip: {fileID: 8300000, guid: 9db68ca10bf36054490393cb8689f49d, type: 3}
+    volume: 0.45
+    pitchJitter: 0.08
+    maxDistance: 20
+  - sound: 75
+    clip: {fileID: 8300000, guid: 8145623756a6ec546b8c292915e0febe, type: 3}
+    volume: 0.45
+    pitchJitter: 0.08
+    maxDistance: 20
+  - sound: 76
+    clip: {fileID: 8300000, guid: d8c55aaf31ad9fc4c8e57618db1fae2c, type: 3}
+    volume: 0.42
+    pitchJitter: 0.06
+    maxDistance: 22
+  - sound: 77
+    clip: {fileID: 8300000, guid: 4f7a4d646436a3a418bc976853023db7, type: 3}
+    volume: 0.42
+    pitchJitter: 0.06
+    maxDistance: 22
+  - sound: 78
+    clip: {fileID: 8300000, guid: 901953536117e214099b7cdfa7c66c96, type: 3}
+    volume: 0.42
+    pitchJitter: 0.06
+    maxDistance: 22
+  - sound: 79
+    clip: {fileID: 8300000, guid: d122640f9b5dcce46bbf2f03dcceb778, type: 3}
+    volume: 0.45
+    pitchJitter: 0.07
+    maxDistance: 20
+  - sound: 80
+    clip: {fileID: 8300000, guid: b6435405026e5cb4a820894526bf809b, type: 3}
+    volume: 0.45
+    pitchJitter: 0.07
+    maxDistance: 20
+  - sound: 81
+    clip: {fileID: 8300000, guid: 9ed3871f4defa154499192c60a1c6d7c, type: 3}
+    volume: 0.45
+    pitchJitter: 0.07
+    maxDistance: 20
+  - sound: 82
+    clip: {fileID: 8300000, guid: 0d3d269dd6f1f4343a111febc13f2207, type: 3}
+    volume: 0.45
+    pitchJitter: 0.07
+    maxDistance: 22
+  - sound: 83
+    clip: {fileID: 8300000, guid: b53b4e8fd281bba4a95bde350d083843, type: 3}
+    volume: 0.45
+    pitchJitter: 0.07
+    maxDistance: 22
+  - sound: 84
+    clip: {fileID: 8300000, guid: 2648a952cdf6c0a48abedba97b685197, type: 3}
+    volume: 0.45
+    pitchJitter: 0.07
+    maxDistance: 22
+  - sound: 85
+    clip: {fileID: 8300000, guid: 90a91122069710d4d83e83e4bca26633, type: 3}
+    volume: 0.42
+    pitchJitter: 0.07
+    maxDistance: 20
+  - sound: 86
+    clip: {fileID: 8300000, guid: cd5a986e88327bb488640983553e82f3, type: 3}
+    volume: 0.42
+    pitchJitter: 0.07
+    maxDistance: 20
+  - sound: 87
+    clip: {fileID: 8300000, guid: 3e6b1ff3590665449a0deb8d574a2251, type: 3}
+    volume: 0.42
+    pitchJitter: 0.07
+    maxDistance: 20
+  - sound: 88
+    clip: {fileID: 8300000, guid: 46a2f5643ec84024a8fdd2ea8435a019, type: 3}
+    volume: 0.9
+    pitchJitter: 0.06
+    maxDistance: 35
+  - sound: 89
+    clip: {fileID: 8300000, guid: 1cf21c3305bc7a9458c4dd79cd3d5413, type: 3}
+    volume: 0.7
+    pitchJitter: 0.06
+    maxDistance: 25
+  - sound: 90
+    clip: {fileID: 8300000, guid: be746d9a3524c30468054c187328d9a5, type: 3}
+    volume: 0.65
+    pitchJitter: 0.06
+    maxDistance: 25
+  - sound: 91
+    clip: {fileID: 8300000, guid: 238393cae1bdedd47aa0c79a6b655aad, type: 3}
+    volume: 0.75
+    pitchJitter: 0.05
+    maxDistance: 25
+  - sound: 92
+    clip: {fileID: 8300000, guid: 79f081cf9c15bcc498e5d49b304df052, type: 3}
+    volume: 0.75
+    pitchJitter: 0.05
+    maxDistance: 25
+  - sound: 93
+    clip: {fileID: 8300000, guid: 480a63f0f84d73a47815c7b2482beceb, type: 3}
+    volume: 0.6
+    pitchJitter: 0.06
+    maxDistance: 25
+  - sound: 94
+    clip: {fileID: 8300000, guid: fcb70b868db644e478e9396e27907650, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 95
+    clip: {fileID: 8300000, guid: 79f0e00004ca4db479213284e56340b5, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 96
+    clip: {fileID: 8300000, guid: 4e12844747f203943bf4af91456cc5c0, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 97
+    clip: {fileID: 8300000, guid: 5410c437677c8184e8812b07d0a1d716, type: 3}
+    volume: 0.55
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 98
+    clip: {fileID: 8300000, guid: 5114a2e1c9a22004383b21d1fc793627, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 99
+    clip: {fileID: 8300000, guid: e8938b7245a2aff46b0dcc6767fc0a48, type: 3}
+    volume: 0.85
+    pitchJitter: 0
+    maxDistance: 45
+  - sound: 100
+    clip: {fileID: 8300000, guid: 5b5c7794b2c85fa449f79b0dfb7967be, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 101
+    clip: {fileID: 8300000, guid: 334384a1a78e4ed429605b275fc7ccfa, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 102
+    clip: {fileID: 8300000, guid: 792a2ba4a6172014d995bf886dbb0991, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    maxDistance: 30
+  - sound: 103
+    clip: {fileID: 8300000, guid: f8bace2d0a385b542b7626c388c9697e, type: 3}
+    volume: 0.75
+    pitchJitter: 0.05
+    maxDistance: 40
+  - sound: 104
+    clip: {fileID: 8300000, guid: 849a0e9ba19479a4da17f49d1d19e786, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 105
+    clip: {fileID: 8300000, guid: 7eba442604f4ddd458cded1e9757e89d, type: 3}
+    volume: 0.75
+    pitchJitter: 0
+    maxDistance: 45
+  - sound: 106
+    clip: {fileID: 8300000, guid: 64a6e4965a3f4e045bf43491c97a2fb6, type: 3}
+    volume: 0.75
+    pitchJitter: 0
+    maxDistance: 45
+  - sound: 107
+    clip: {fileID: 8300000, guid: 1c99927a68a3de04592892704c4eeccb, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 108
+    clip: {fileID: 8300000, guid: be8be49f2aaa08e4bbf6827af78da854, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 109
+    clip: {fileID: 8300000, guid: c6871d1dd008a0a4e8922ce907fcc7e7, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 110
+    clip: {fileID: 8300000, guid: 4e0d8d008f07a944589413fec57a817c, type: 3}
+    volume: 0.95
+    pitchJitter: 0.06
+    maxDistance: 50
+  - sound: 111
+    clip: {fileID: 8300000, guid: 3460b70262cd2114983d320b1624a1ce, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 112
+    clip: {fileID: 8300000, guid: 464bf2f6305174b45abec2ca324a6f4b, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 113
+    clip: {fileID: 8300000, guid: edf1cf71b0d8c14469aea91d0727623e, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 114
+    clip: {fileID: 8300000, guid: d62b17d678c31c24fa16bf15a92996f4, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 115
+    clip: {fileID: 8300000, guid: 33a635ff4e2279546ba65f33b6c893fb, type: 3}
+    volume: 0.4
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 116
+    clip: {fileID: 8300000, guid: 82eda4ff3f590a74a8c5e9a694666978, type: 3}
+    volume: 0.45
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 117
+    clip: {fileID: 8300000, guid: b4682cfd770af2941bca875cd057c38f, type: 3}
+    volume: 0.35
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 118
+    clip: {fileID: 8300000, guid: 7b36b2522ba1d3443bea611e0e688c7a, type: 3}
+    volume: 0.35
+    pitchJitter: 0.08
+    maxDistance: 60
+  - sound: 119
+    clip: {fileID: 8300000, guid: 9959e90d9d6adbb49830e44335356a07, type: 3}
+    volume: 0.3
+    pitchJitter: 0.08
+    maxDistance: 60
+  - sound: 120
+    clip: {fileID: 8300000, guid: 9f9a5e680bdaed14994493895765601c, type: 3}
+    volume: 0.32
+    pitchJitter: 0.08
+    maxDistance: 60
+  - sound: 121
+    clip: {fileID: 8300000, guid: 7cf2755def929bd489bf551b62de0229, type: 3}
+    volume: 0.4
+    pitchJitter: 0.08
+    maxDistance: 90
+  - sound: 122
+    clip: {fileID: 8300000, guid: a131eced85eb38040b1b3c89173d889c, type: 3}
+    volume: 0.35
+    pitchJitter: 0.1
+    maxDistance: 35
+  - sound: 123
+    clip: {fileID: 8300000, guid: 29aa06b35337d4743b929b7b7b0e3f17, type: 3}
+    volume: 0.35
+    pitchJitter: 0.1
+    maxDistance: 35
+  - sound: 124
+    clip: {fileID: 8300000, guid: dd997e683e9ca764cbce46a1d181fc54, type: 3}
+    volume: 0.4
+    pitchJitter: 0.1
+    maxDistance: 25
+  - sound: 125
+    clip: {fileID: 8300000, guid: 061aa8dba52af68459d61d910a8451fa, type: 3}
+    volume: 0.4
+    pitchJitter: 0.1
+    maxDistance: 25
+  - sound: 126
+    clip: {fileID: 8300000, guid: bdcaddadc6ce56741b242f1cbf6baa39, type: 3}
+    volume: 0.4
+    pitchJitter: 0.1
+    maxDistance: 60
+  - sound: 127
+    clip: {fileID: 8300000, guid: ea52aaa428551d048acb3cf150d0b2eb, type: 3}
+    volume: 0.3
+    pitchJitter: 0.1
+    maxDistance: 35
+  - sound: 128
+    clip: {fileID: 8300000, guid: 30236faae17d82440b954262edf27d0e, type: 3}
+    volume: 0.35
+    pitchJitter: 0.1
+    maxDistance: 40
+  - sound: 129
+    clip: {fileID: 8300000, guid: 1808e5ef1185e5741b63fcf3bbb72175, type: 3}
+    volume: 0.35
+    pitchJitter: 0.08
+    maxDistance: 35
+  - sound: 130
+    clip: {fileID: 8300000, guid: c33ccabffee59b24880bd174dbcbbd1b, type: 3}
+    volume: 0.5
+    pitchJitter: 0.02
+    maxDistance: 140
+  - sound: 131
+    clip: {fileID: 8300000, guid: f89854e707c19f44fb64b81e2a49ac05, type: 3}
+    volume: 0.35
+    pitchJitter: 0.1
+    maxDistance: 40
+  - sound: 132
+    clip: {fileID: 8300000, guid: 19ed404a97788db47aec29c0b3301281, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 30
+  - sound: 133
+    clip: {fileID: 8300000, guid: 8933e9c8f7cb52a47835d19bf342f0f9, type: 3}
+    volume: 0.6
+    pitchJitter: 0.08
+    maxDistance: 30
+  - sound: 134
+    clip: {fileID: 8300000, guid: bfc1e0b90f8165b4a8c6fcbd86390335, type: 3}
+    volume: 0.85
+    pitchJitter: 0.04
+    maxDistance: 40
+  - sound: 135
+    clip: {fileID: 8300000, guid: 08758320d4e6eed42adef822afdf2693, type: 3}
+    volume: 1
+    pitchJitter: 0
+    maxDistance: 90
+  - sound: 136
+    clip: {fileID: 8300000, guid: 46e86fddc6a48b84a8100753850fd0c4, type: 3}
+    volume: 1
+    pitchJitter: 0.03
+    maxDistance: 100
+  - sound: 137
+    clip: {fileID: 8300000, guid: d4a304558d23889449e098eb6ad2cb19, type: 3}
+    volume: 0.55
+    pitchJitter: 0
+    maxDistance: 60
+  - sound: 138
+    clip: {fileID: 8300000, guid: cc001a1d4f74f03418b75ecae91cef9e, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 70
+  - sound: 139
+    clip: {fileID: 8300000, guid: 3d96addf787a6f643a8019147b64524e, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 70
+  - sound: 140
+    clip: {fileID: 8300000, guid: 15fbc8bf7a7a2b943b894fae3126b33b, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 25
+  - sound: 141
+    clip: {fileID: 8300000, guid: f26efec01a3de394996de5295cf7ac88, type: 3}
+    volume: 0.75
+    pitchJitter: 0.1
+    maxDistance: 45
+  - sound: 142
+    clip: {fileID: 8300000, guid: 59a9196d4b542d740971677042035c93, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 40
+  - sound: 143
+    clip: {fileID: 8300000, guid: a08403b977046fb4abcae0f9bacecfa3, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+    maxDistance: 45
+  - sound: 144
+    clip: {fileID: 8300000, guid: c5ea4d701ff093b44871015f1a5e96c6, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    maxDistance: 35
+  - sound: 145
+    clip: {fileID: 8300000, guid: fff3ed2b6d5ba5e4b8df97878eed969e, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 70
+  - sound: 146
+    clip: {fileID: 8300000, guid: 05ebe1609c12e884dbddc82ad2fb2fbc, type: 3}
+    volume: 0.8
+    pitchJitter: 0.08
+    maxDistance: 70
+  - sound: 147
+    clip: {fileID: 8300000, guid: 457c3abc433c7bc468aa163819268c4f, type: 3}
+    volume: 1
+    pitchJitter: 0.05
+    maxDistance: 80
+  - sound: 148
+    clip: {fileID: 8300000, guid: d2cd23071f9f97045824cc8e137a0670, type: 3}
+    volume: 1
+    pitchJitter: 0.04
+    maxDistance: 100
+  - sound: 149
+    clip: {fileID: 8300000, guid: 8787c72335563724b9137899f233d4ed, type: 3}
+    volume: 1
+    pitchJitter: 0
+    maxDistance: 100
+  - sound: 150
+    clip: {fileID: 8300000, guid: afd5b230591aaa043af7388d8078f2c9, type: 3}
+    volume: 1
+    pitchJitter: 0
+    maxDistance: 80
+  - sound: 151
+    clip: {fileID: 8300000, guid: 67de599fb3f746d418de6b18790d6e2c, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 60
+  - sound: 152
+    clip: {fileID: 8300000, guid: 72eb674f0c1395f459df25462916759d, type: 3}
+    volume: 0.75
+    pitchJitter: 0.06
+    maxDistance: 60
+  - sound: 153
+    clip: {fileID: 8300000, guid: 8947b0bc9a4db0544a8d86e9da6dca77, type: 3}
+    volume: 1
+    pitchJitter: 0.05
+    maxDistance: 80
+  - sound: 154
+    clip: {fileID: 8300000, guid: 8d3c4ba4108a43644ad6d58afb7e9416, type: 3}
+    volume: 0.5
+    pitchJitter: 0
+    maxDistance: 50
+  - sound: 155
+    clip: {fileID: 8300000, guid: d4f9076a04372d14a81121db7614c823, type: 3}
+    volume: 1
+    pitchJitter: 0
+    maxDistance: 90
+  impactGain: 1
