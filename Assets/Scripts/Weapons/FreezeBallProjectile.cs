@@ -131,6 +131,7 @@ namespace CoopGame
         float pending;
         float nextFrostTime;
         Transform ball;
+        bool hasLook;
         readonly List<EnemyController> passed = new();
         int reported;
 
@@ -143,6 +144,17 @@ namespace CoopGame
             projectile.settings = settings;
             projectile.material = material;
             projectile.flight = new BallFlight { Position = start, Velocity = velocity };
+
+            // an ice star in the frost lantern's colours with a snow trail (ProjectileModelsBuilder); built 1 m across
+            var spinner = new GameObject("Spin").transform;
+            spinner.SetParent(root.transform, false);
+            if (ProjectileLook.Attach("FreezeBall", spinner, settings.radius * 2f) != null)
+            {
+                projectile.ball = spinner;
+                projectile.hasLook = true;
+                return projectile;
+            }
+            Destroy(spinner.gameObject);
 
             var sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             Destroy(sphere.GetComponent<Collider>());
@@ -179,7 +191,10 @@ namespace CoopGame
             {
                 pending -= BounceArc.Step;
                 if (BounceArc.Advance(ref flight, settings, server ? passed : null, out Vector3 contact) && !flight.Ended)
+                {
                     IceBurst(contact, 4, 3f);
+                    SoundManager.PlayImpact(ImpactSound.FreezeBounce, contact);
+                }
             }
 
             if (server)
@@ -188,7 +203,7 @@ namespace CoopGame
 
             transform.position = flight.Position;
             ball.Rotate(new Vector3(9f, 4f, 0f) * (flight.Velocity.magnitude * Time.deltaTime * 6f), Space.Self);
-            if (Time.time >= nextFrostTime)
+            if (!hasLook && Time.time >= nextFrostTime)
             {
                 nextFrostTime = Time.time + 0.03f;
                 SmokePuff.Spawn(flight.Position, material);
@@ -197,6 +212,7 @@ namespace CoopGame
             if (flight.Ended)
             {
                 IceBurst(flight.Position, 12, 5f);
+                SoundManager.PlayImpact(ImpactSound.FreezeShatter, flight.Position);
                 Destroy(gameObject);
             }
         }

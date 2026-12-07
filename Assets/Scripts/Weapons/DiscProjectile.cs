@@ -24,6 +24,7 @@ namespace CoopGame
         float nextTrailTime;
         Transform visual;
         Material trailMaterial;
+        bool hasLook;
 
         public int Id { get; private set; }
         /// <summary>Server: how many things this disc has hit so far.</summary>
@@ -46,9 +47,14 @@ namespace CoopGame
 
             disc.visual = new GameObject("Spin").transform;
             disc.visual.SetParent(go.transform, false);
-            AddPiece(disc.visual, new Vector3(0.44f, 0.05f, 0.44f), Quaternion.identity, discMaterial);
-            AddPiece(disc.visual, new Vector3(0.44f, 0.05f, 0.44f), Quaternion.Euler(0f, 45f, 0f), discMaterial);
-            AddPiece(disc.visual, new Vector3(0.16f, 0.08f, 0.16f), Quaternion.identity, hubMaterial);
+            // the gyre caster's saw disc with a magenta trail (ProjectileModelsBuilder), else the plain cubes
+            disc.hasLook = ProjectileLook.Attach("Disc", disc.visual) != null;
+            if (!disc.hasLook)
+            {
+                AddPiece(disc.visual, new Vector3(0.44f, 0.05f, 0.44f), Quaternion.identity, discMaterial);
+                AddPiece(disc.visual, new Vector3(0.44f, 0.05f, 0.44f), Quaternion.Euler(0f, 45f, 0f), discMaterial);
+                AddPiece(disc.visual, new Vector3(0.16f, 0.08f, 0.16f), Quaternion.identity, hubMaterial);
+            }
 
             disc.StartLeg(from, direction, target, reach);
             return disc;
@@ -126,7 +132,7 @@ namespace CoopGame
             }
 
             transform.position = next;
-            if (Time.time >= nextTrailTime)
+            if (!hasLook && Time.time >= nextTrailTime)
             {
                 nextTrailTime = Time.time + TrailInterval;
                 SmokePuff.Spawn(position, trailMaterial);

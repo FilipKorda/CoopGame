@@ -52,6 +52,11 @@ namespace CoopGame
 
         public override WeaponId Id => WeaponId.Freezer;
         public override string StatusText => balls.StatusText;
+        public override int Damage => damage;
+        public override int AmmoMax => balls.Max;
+        public override int Ammo => balls.Count;
+        public override float RefillSeconds => balls.SecondsToNext;
+        public override void AddAmmo(int amount) => balls.Add(amount);
 
         Vector3 Muzzle => muzzle != null ? muzzle.position : transform.position + Vector3.up * 1.3f;
 
@@ -154,6 +159,7 @@ namespace CoopGame
         {
             // The server only lets balls from the player's own hand through (slack for latency).
             if (IsServer && !IsOwner && ((start - transform.position).sqrMagnitude > 9f || velocity.sqrMagnitude > 60f * 60f)) return;
+            NotifyAttack();
             FreezeBallProjectile.Spawn(this, start, velocity, flight, ballMaterial);
         }
 

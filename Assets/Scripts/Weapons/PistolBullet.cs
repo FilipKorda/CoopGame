@@ -15,6 +15,7 @@ namespace CoopGame
         float speed, radius, range, travelled;
         Material material;
         float nextPuffTime;
+        bool hasLook;
 
         public static PistolBullet Spawn(PistolWeapon owner, int id, Vector3 start, Vector3 direction, float speed, float radius, float range, Material material)
         {
@@ -29,8 +30,13 @@ namespace CoopGame
             bullet.range = range;
             bullet.material = material;
 
-            Piece(PrimitiveType.Sphere, root.transform, Vector3.zero, new Vector3(0.4f, 0.4f, 0.7f), material);
-            Piece(PrimitiveType.Cube, root.transform, new Vector3(0f, 0f, -0.8f), new Vector3(0.15f, 0.15f, 1.3f), material); // streak
+            // the spark slug in the zapper's colours (ProjectileModelsBuilder); the old glowing blob if it isn't built
+            bullet.hasLook = ProjectileLook.Attach("Pistol", root.transform) != null;
+            if (!bullet.hasLook)
+            {
+                Piece(PrimitiveType.Sphere, root.transform, Vector3.zero, new Vector3(0.4f, 0.4f, 0.7f), material);
+                Piece(PrimitiveType.Cube, root.transform, new Vector3(0f, 0f, -0.8f), new Vector3(0.15f, 0.15f, 1.3f), material); // streak
+            }
             return bullet;
         }
 
@@ -80,7 +86,7 @@ namespace CoopGame
                 End(transform.position, null);
                 return;
             }
-            if (Time.time >= nextPuffTime)
+            if (!hasLook && Time.time >= nextPuffTime)
             {
                 nextPuffTime = Time.time + 0.03f;
                 SmokePuff.Spawn(position, material);

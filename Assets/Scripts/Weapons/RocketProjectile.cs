@@ -43,6 +43,7 @@ namespace CoopGame
         float nextPuffTime;
         Transform flame;
         Material smokeMaterial;
+        bool hasLook;
 
         public static RocketProjectile Spawn(RocketLauncherWeapon owner, int id, Vector3 start, Vector3 launchDirection, Targetable target,
             Vector3 targetPoint, RocketFlight flight, Material body, Material nose, Material flameMaterial, Material smoke)
@@ -60,9 +61,14 @@ namespace CoopGame
             rocket.startTime = Time.time;
             rocket.smokeMaterial = smoke;
 
-            AddPiece(go.transform, new Vector3(0f, 0f, 0f), new Vector3(0.12f, 0.12f, 0.42f), body);
-            AddPiece(go.transform, new Vector3(0f, 0f, 0.25f), new Vector3(0.09f, 0.09f, 0.1f), nose);
-            rocket.flame = AddPiece(go.transform, new Vector3(0f, 0f, -0.27f), new Vector3(0.1f, 0.1f, 0.14f), flameMaterial);
+            // a little lacquer dragon like the launcher, with its own flame and fire-and-smoke trail (ProjectileModelsBuilder)
+            rocket.hasLook = ProjectileLook.Attach("Rocket", go.transform) != null;
+            if (!rocket.hasLook)
+            {
+                AddPiece(go.transform, new Vector3(0f, 0f, 0f), new Vector3(0.12f, 0.12f, 0.42f), body);
+                AddPiece(go.transform, new Vector3(0f, 0f, 0.25f), new Vector3(0.09f, 0.09f, 0.1f), nose);
+                rocket.flame = AddPiece(go.transform, new Vector3(0f, 0f, -0.27f), new Vector3(0.1f, 0.1f, 0.14f), flameMaterial);
+            }
             return rocket;
         }
 
@@ -112,8 +118,8 @@ namespace CoopGame
             }
 
             transform.SetPositionAndRotation(next, Quaternion.LookRotation(direction));
-            flame.localScale = new Vector3(0.1f, 0.1f, Random.Range(0.1f, 0.25f));
-            if (Time.time >= nextPuffTime)
+            if (flame != null) flame.localScale = new Vector3(0.1f, 0.1f, Random.Range(0.1f, 0.25f));
+            if (!hasLook && Time.time >= nextPuffTime)
             {
                 nextPuffTime = Time.time + PuffInterval;
                 SmokePuff.Spawn(position - direction * 0.3f, smokeMaterial);

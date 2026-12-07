@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -36,6 +37,21 @@ namespace CoopGame
 
         public override WeaponId Id => WeaponId.Pistol;
         public override string StatusText => reloading ? "przeładowanie..." : $"{ammo}/{magazineSize}";
+        public override int AmmoMax => magazineSize;
+        public override int Damage => damage;
+        public override int Ammo => ammo;
+        public override bool IsReloading => reloading;
+
+        /// <summary>A pickup tops up the magazine (and ends a reload in progress: the new rounds go straight in).</summary>
+        public override void AddAmmo(int amount)
+        {
+            if (reloading)
+            {
+                reloading = false;
+                ammo = 0;
+            }
+            ammo = Mathf.Clamp(ammo + amount, 0, magazineSize);
+        }
 
         void Awake()
         {
@@ -84,6 +100,7 @@ namespace CoopGame
 
         void SpawnBullet(Vector3 from, Vector3 direction, int id)
         {
+            NotifyAttack();
             ShotEffects.Spawn(from, from + direction * 0.3f, tracerMaterial); // muzzle flash
             inFlight[id] = PistolBullet.Spawn(this, id, from, direction, bulletSpeed, bulletRadius, range, bulletMaterial);
         }
@@ -95,7 +112,11 @@ namespace CoopGame
         public void OnBulletEnd(int id, Vector3 point, Collider hitCollider, Vector3 direction)
         {
             inFlight.Remove(id);
-            if (hitCollider != null) ShotEffects.Sparks(point, bulletMaterial);
+            if (hitCollider != null)
+            {
+                ShotEffects.Sparks(point, bulletMaterial);
+                HitSound(point, hitCollider.GetComponentInParent<Damageable>() != null);
+            }
             if (!IsOwner) return;
 
             // The shooter's copy decides: report the hit and stop everyone else's copy at the same spot.
@@ -119,7 +140,15 @@ namespace CoopGame
             if (!inFlight.TryGetValue(id, out var bullet)) return; // this copy already stopped by itself
             inFlight.Remove(id);
             if (bullet != null) Destroy(bullet.gameObject);
-            if (hitSomething) ShotEffects.Sparks(point, bulletMaterial);
+            if (hitSomething)
+            {
+                ShotEffects.Sparks(point, bulletMaterial);
+                HitSound(point, Physics.OverlapSphere(point, 0.25f, ~0, QueryTriggerInteraction.Ignore).Any(c => c.GetComponentInParent<Damageable>() != null));
+            }
         }
+
+        /// <summary>A body takes a thwack, anything else a ricochet.</summary>
+        static void HitSound(Vector3 point, bool body) =>
+            SoundManager.PlayImpact(body ? ImpactSound.BulletHit : ImpactSound.BulletRicochet, point);
     }
 }

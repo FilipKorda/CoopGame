@@ -45,6 +45,11 @@ namespace CoopGame
         public override WeaponId Id => WeaponId.DiscLauncher;
         public override bool UsesLockOn => true;
         public override string StatusText => discs.StatusText;
+        public override int Damage => damage;
+        public override int AmmoMax => discs.Max;
+        public override int Ammo => discs.Count;
+        public override float RefillSeconds => discs.SecondsToNext;
+        public override void AddAmmo(int amount) => discs.Add(amount);
 
         void Awake() => targeting = GetComponent<PlayerTargeting>();
 
@@ -83,6 +88,7 @@ namespace CoopGame
         {
             // The server only lets discs from the player's own hand through (slack for latency).
             if (IsServer && !IsOwner && (start - transform.position).sqrMagnitude > 9f) return;
+            NotifyAttack();
 
             Targetable target = null;
             if (hasTarget && targetRef.TryGet(out NetworkObject targetObject)) target = targetObject.GetComponentInChildren<Targetable>();
@@ -118,7 +124,7 @@ namespace CoopGame
                 var nextTarget = next.GetComponentInChildren<Targetable>();
                 // It leaves from the surface of what it just hit: don't let it hit that again on the way out.
                 disc.StartLeg(point, next.transform.position - point, nextTarget, reach, victim.transform);
-                DiscProjectile.Sparks(point, discMaterial);
+                HitFx(point);
                 // A target the hit just destroyed is despawned already (and gone on the clients by the time this lands).
                 NetworkObjectReference hitRef = default;
                 if (victim.IsSpawned) hitRef = victim.NetworkObject;
@@ -152,7 +158,7 @@ namespace CoopGame
             if (!nextRef.TryGet(out NetworkObject next)) return;
             var nextTarget = next.GetComponentInChildren<Targetable>();
             Transform ignore = hitRef.TryGet(out NetworkObject hit) ? hit.transform : null;
-            DiscProjectile.Sparks(from, discMaterial);
+            HitFx(from);
             if (!inFlight.TryGetValue(id, out var disc) || disc == null)
                 inFlight[id] = disc = DiscProjectile.Spawn(this, id, from, next.transform.position - from, nextTarget, discSpeed, discRadius, reach, discMaterial, hubMaterial);
             disc.StartLeg(from, next.transform.position - from, nextTarget, reach, ignore);
@@ -168,7 +174,14 @@ namespace CoopGame
                 inFlight.Remove(id);
                 if (disc != null) Destroy(disc.gameObject);
             }
-            if (hitSomething) DiscProjectile.Sparks(point, discMaterial);
+            if (hitSomething) HitFx(point);
+        }
+
+        /// <summary>The disc bit into an enemy (each bounce and the last hit), on every client.</summary>
+        void HitFx(Vector3 point)
+        {
+            DiscProjectile.Sparks(point, discMaterial);
+            SoundManager.PlayImpact(ImpactSound.DiscHit, point);
         }
     }
 }

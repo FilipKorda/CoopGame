@@ -50,6 +50,11 @@ namespace CoopGame
         public override bool UsesLockOn => true;
         public override float LockRange => throwRange;
         public override string StatusText => grenades.StatusText;
+        public override int Damage => damage;
+        public override int AmmoMax => grenades.Max;
+        public override int Ammo => grenades.Count;
+        public override float RefillSeconds => grenades.SecondsToNext;
+        public override void AddAmmo(int amount) => grenades.Add(amount);
 
         /// <summary>Owner: grenades left.</summary>
         public int Grenades => grenades.Count;
@@ -110,7 +115,8 @@ namespace CoopGame
         {
             // The server only lets throws from the player's own hand through (slack for latency).
             if (IsServer && !IsOwner && ((start - transform.position).sqrMagnitude > 9f || velocity.sqrMagnitude > 60f * 60f)) return;
-            inFlight[id] = GrenadeProjectile.Spawn(this, id, start, velocity, gravity, grenadeRadius, grenadeMaterial, bandMaterial);
+            NotifyAttack();
+            inFlight[id] = GrenadeProjectile.Spawn(this, id, start, velocity, gravity, grenadeRadius, grenadeMaterial, bandMaterial, look: "Grenade");
         }
 
         /// <summary>Called by this weapon's grenade copy on this client when it touches something.</summary>
@@ -153,6 +159,10 @@ namespace CoopGame
             if (!IsOwner) PlayBlast(point);
         }
 
-        void PlayBlast(Vector3 point) => ExplosionEffect.Spawn(point, blastRadius, fireMaterial, coreMaterial, cameraShake);
+        void PlayBlast(Vector3 point)
+        {
+            ExplosionEffect.Spawn(point, blastRadius, fireMaterial, coreMaterial, cameraShake);
+            SoundManager.PlayImpact(ImpactSound.Explosion, point);
+        }
     }
 }

@@ -66,9 +66,10 @@ namespace CoopGame
         float gravity, radius, startTime;
         Vector3 spinAxis;
         Transform ignore;
+        float growFrom = 1f;
 
         public static GrenadeProjectile Spawn(IGrenadeThrower owner, int id, Vector3 start, Vector3 velocity, float gravity, float radius,
-            Material bodyMaterial, Material bandMaterial, float size = 1f, Transform ignore = null)
+            Material bodyMaterial, Material bandMaterial, float size = 1f, Transform ignore = null, string look = null)
         {
             var go = new GameObject("Grenade");
             go.transform.position = start;
@@ -83,9 +84,26 @@ namespace CoopGame
             projectile.spinAxis = Random.onUnitSphere;
             projectile.ignore = ignore;
 
-            AddPiece(go.transform, Vector3.one * (0.24f * size), bodyMaterial);
-            AddPiece(go.transform, new Vector3(0.27f, 0.07f, 0.27f) * size, bandMaterial);
+            // a cube model and trail of its own (ProjectileModelsBuilder), else the two plain cubes
+            if (ProjectileLook.Attach(look, go.transform, size) == null)
+            {
+                AddPiece(go.transform, Vector3.one * (0.24f * size), bodyMaterial);
+                AddPiece(go.transform, new Vector3(0.27f, 0.07f, 0.27f) * size, bandMaterial);
+            }
             return projectile;
+        }
+
+        /// <summary>
+        /// Flies this model (already in the scene, its middle at <paramref name="middle"/> in its own frame) instead of the
+        /// cubes; it leaves a narrow barrel at <paramref name="startSize"/> of its size and grows in the first quarter second.
+        /// </summary>
+        public void SetModel(Transform model, Vector3 middle, float startSize = 1f)
+        {
+            growFrom = startSize;
+            transform.localScale = Vector3.one * startSize;
+            foreach (Transform piece in transform) piece.gameObject.SetActive(false);
+            model.SetParent(transform, false);
+            model.localPosition = -(model.localRotation * Vector3.Scale(middle, model.localScale));
         }
 
         static void AddPiece(Transform parent, Vector3 scale, Material material)
@@ -102,6 +120,7 @@ namespace CoopGame
             float age = Time.time - startTime;
             Vector3 from = transform.position;
             Vector3 to = GrenadeArc.PositionAt(start, velocity, gravity, age);
+            if (growFrom < 1f) transform.localScale = Vector3.one * Mathf.Lerp(growFrom, 1f, age / 0.25f);
             transform.Rotate(spinAxis, 720f * Time.deltaTime, Space.World);
 
             if (GrenadeArc.Sweep(from, to, radius, out RaycastHit hit, ignore))

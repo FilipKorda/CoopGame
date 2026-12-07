@@ -42,6 +42,10 @@ namespace CoopGame
         // The character last handed to PlayerBody, and the one the buttons show as picked.
         int sentBody = -1, markedBody = -2;
 
+        /// <summary>Set by the title screen's "Zaproś znajomego": the menu creates a lobby as soon as it opens, so the
+        /// invitation code to send is on screen at once.</summary>
+        public static bool CreateLobbyOnStart;
+
         public static LobbyMenu Create(NetworkBootstrap bootstrap)
         {
             var menu = new GameObject("LobbyMenu").AddComponent<LobbyMenu>();
@@ -405,6 +409,12 @@ namespace CoopGame
             statusText.color = new Color(1f, 0.85f, 0.5f);
 
             Show(mainPanel);
+
+            if (CreateLobbyOnStart)
+            {
+                CreateLobbyOnStart = false;
+                OnCreateLobby();
+            }
         }
 
         RectTransform NewRect(string name, Transform parent)

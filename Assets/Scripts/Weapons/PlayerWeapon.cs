@@ -28,6 +28,24 @@ namespace CoopGame
         /// <summary>Short extra text for the loadout HUD, e.g. ammo.</summary>
         public virtual string StatusText => "";
 
+        /// <summary>Most ammo this weapon holds (0 = it uses no ammo, e.g. the shock whip). Same on every instance.</summary>
+        public virtual int AmmoMax => 0;
+
+        /// <summary>Damage of one hit (for the HUD; 0 = deals none, e.g. the charm robot).</summary>
+        public virtual int Damage => 0;
+
+        /// <summary>Ammo left right now (owner-side state; meaningful only when <see cref="AmmoMax"/> &gt; 0).</summary>
+        public virtual int Ammo => 0;
+
+        /// <summary>Whether the weapon is reloading right now (the pistol), for the HUD.</summary>
+        public virtual bool IsReloading => false;
+
+        /// <summary>Seconds until one more round comes back by itself (0 = full or it does not regenerate), for the HUD.</summary>
+        public virtual float RefillSeconds => 0f;
+
+        /// <summary>Owner: top up ammo from a pickup, never past <see cref="AmmoMax"/>.</summary>
+        public virtual void AddAmmo(int amount) { }
+
         /// <summary>
         /// Melee weapons replace the wrench's close-range attack while active: Attack uses them (the game doesn't
         /// switch back to the wrench), and there's no aiming, throwing or slam.
@@ -42,6 +60,15 @@ namespace CoopGame
 
         /// <summary>Owner: called every frame while this weapon is equipped (active or not), e.g. for reloading.</summary>
         public virtual void TickEquipped() { }
+
+        /// <summary>The model held in the hand (its pivot is placed in the hand by <see cref="PlayerWeaponPose"/>).</summary>
+        public GameObject HandModel => handModel;
+
+        /// <summary>Time of the last attack (shot, throw) on this client, for the arm animation; every client sets it.</summary>
+        public float LastAttackTime { get; private set; } = float.NegativeInfinity;
+
+        /// <summary>Call where an attack plays on every client (fire / throw RPC), so the arms animate it.</summary>
+        protected void NotifyAttack() => LastAttackTime = Time.time;
 
         public void SetModels(bool inHand, bool onBack)
         {

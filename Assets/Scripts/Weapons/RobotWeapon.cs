@@ -29,6 +29,11 @@ namespace CoopGame
         [SerializeField] Material previewMaterial;
         [SerializeField] Material capsuleMaterial;
         [SerializeField] Material capsuleBandMaterial;
+        [Tooltip("Flown instead of the capsule cubes when set (the folded robot model, no NetworkObject).")]
+        [SerializeField] GameObject flightModel;
+        [SerializeField] float flightModelScale = 0.22f;
+        [Tooltip("The model's middle in its own frame: it spins round this point.")]
+        [SerializeField] Vector3 flightModelMiddle = new Vector3(0f, 0.78f, 0f);
 
         PlayerTargeting targeting;
         bool aimedThisFrame;
@@ -40,6 +45,10 @@ namespace CoopGame
 
         public override WeaponId Id => WeaponId.CharmRobot;
         public override string StatusText => charges.StatusText; // no lock-on: thrown where the crosshair points
+        public override int AmmoMax => charges.Max;
+        public override int Ammo => charges.Count;
+        public override float RefillSeconds => charges.SecondsToNext;
+        public override void AddAmmo(int amount) => charges.Add(amount);
 
         float CharmRange
         {
@@ -96,8 +105,15 @@ namespace CoopGame
         {
             // The server only lets throws from the player's own hand through (slack for latency).
             if (IsServer && !IsOwner && ((start - transform.position).sqrMagnitude > 9f || velocity.sqrMagnitude > 60f * 60f)) return;
+            NotifyAttack();
             throwDirections[id] = Vector3.ProjectOnPlane(velocity, Vector3.up);
-            inFlight[id] = GrenadeProjectile.Spawn(this, id, start, velocity, gravity, capsuleRadius, capsuleMaterial, capsuleBandMaterial, size: 1.5f);
+            inFlight[id] = GrenadeProjectile.Spawn(this, id, start, velocity, gravity, capsuleRadius, capsuleMaterial, capsuleBandMaterial, size: 1.5f, look: "CharmCapsule");
+            if (flightModel != null)
+            {
+                var model = Instantiate(flightModel).transform;
+                model.localScale = Vector3.one * flightModelScale;
+                inFlight[id].SetModel(model, flightModelMiddle);
+            }
         }
 
         /// <summary>This client's copy of the thrown robot touched down; the server's copy unfolds the robot there.</summary>
@@ -105,6 +121,7 @@ namespace CoopGame
         {
             inFlight.Remove(id);
             throwDirections.Remove(id, out Vector3 direction);
+            SoundManager.PlayImpact(ImpactSound.RobotLand, point);
             if (IsServer) SpawnRobot(LandingGround(point, direction), direction);
         }
 

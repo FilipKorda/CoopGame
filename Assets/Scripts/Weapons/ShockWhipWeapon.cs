@@ -77,6 +77,17 @@ namespace CoopGame
 
         public override WeaponId Id => WeaponId.ShockWhip;
         public override bool IsMelee => true;
+        public override int Damage => damage;
+
+        // For the arm animation (PlayerWeaponPose), on every client.
+        public float LashAge => Time.time - lashStartTime;
+        /// <summary>+1: the lash started on the right and sweeps to the left; -1 the other way round.</summary>
+        public float LashSign => sweepSign;
+        public float UnfurlTime => unfurlTime;
+        public float SweepTime => sweepTime;
+        public float RetractTime => retractTime;
+        /// <summary>Where the lash is (degrees from the player's facing, + = right) this long into the swing.</summary>
+        public float LashLocalYaw(float t) => Mathf.DeltaAngle(transform.eulerAngles.y, lashYaw + SweepAngle(t));
 
         Vector3 LashOrigin => transform.position + Vector3.up * lashHeight;
         float StartAngle => sweepSign * arcAngle * 0.5f;
@@ -152,6 +163,7 @@ namespace CoopGame
 
                 hitThisLash.Add(target);
                 HitRpc(target.NetworkObject, centerDistance > 0.05f ? toCenter / centerDistance : forward);
+                ZapRpc(bounds.ClosestPoint(origin));
             }
         }
 
@@ -175,6 +187,10 @@ namespace CoopGame
             target.ApplyDamage(damage, direction);
             if (!target.IsDead) target.ApplyShock(shockDamage, shockDuration);
         }
+
+        /// <summary>The lash shocked something: the zap on every client (once per target).</summary>
+        [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
+        void ZapRpc(Vector3 point) => SoundManager.PlayImpact(ImpactSound.ShockZap, point);
 
         [Rpc(SendTo.NotMe, InvokePermission = RpcInvokePermission.Owner)]
         void SwingRpc(float yaw, float sign) => BeginLash(yaw, sign);
@@ -237,6 +253,7 @@ namespace CoopGame
             {
                 cracked = true;
                 CrackSparks(points[^1], lashMaterial);
+                SoundManager.PlayImpact(ImpactSound.WhipCrack, points[^1]);
             }
         }
 

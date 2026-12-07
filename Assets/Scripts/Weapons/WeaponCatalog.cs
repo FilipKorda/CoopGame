@@ -21,36 +21,29 @@ namespace CoopGame
         public readonly struct Slot
         {
             public readonly WeaponId Id;
-            public readonly string Name;
+            /// <summary>Name in the selected language (String Table UI, key weapon.name.<see cref="WeaponId"/>).</summary>
+            public string Name => WeaponCatalog.NameOf(Id);
 
-            public Slot(WeaponId id, string name)
-            {
-                Id = id;
-                Name = name;
-            }
+            public Slot(WeaponId id) => Id = id;
 
             public bool IsEmpty => Id == WeaponId.None;
         }
 
-        public const string MainWeaponName = "Klucz";
+        /// <summary>The wrench (main weapon) in the selected language.</summary>
+        public static string MainWeaponName => L10n.Get("weapon.name.Wrench");
 
         public static readonly Slot[] Slots =
         {
-            new(WeaponId.Pistol, "Pistolet"),
-            new(WeaponId.ShockWhip, "Elektrobicz"),
-            new(WeaponId.Grenade, "Granat"),
-            new(WeaponId.Shotgun, "Shotgun"),
-            new(WeaponId.RocketLauncher, "Wyrzutnia rakiet"),
-            new(WeaponId.CharmRobot, "Robot czarodziej"),
-            new(WeaponId.DiscLauncher, "Wyrzutnia dysków"),
-            new(WeaponId.Freezer, "Zamrażacz"),
+            new(WeaponId.Pistol),
+            new(WeaponId.ShockWhip),
+            new(WeaponId.Grenade),
+            new(WeaponId.Shotgun),
+            new(WeaponId.RocketLauncher),
+            new(WeaponId.CharmRobot),
+            new(WeaponId.DiscLauncher),
+            new(WeaponId.Freezer),
         };
 
-        public static string NameOf(WeaponId id)
-        {
-            foreach (var slot in Slots)
-                if (slot.Id == id) return slot.Name;
-            return "—";
-        }
+        public static string NameOf(WeaponId id) => id == WeaponId.None ? "—" : L10n.Get("weapon.name." + id);
     }
 }

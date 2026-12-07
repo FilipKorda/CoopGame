@@ -49,6 +49,11 @@ namespace CoopGame
         public override string StatusText => targeting != null && targeting.IsAiming
             ? $"{rounds.StatusText}  cele {targeting.LockedTargets.Count}/{RocketsPerVolley}"
             : rounds.StatusText;
+        public override int Damage => damage;
+        public override int AmmoMax => rounds.Max;
+        public override int Ammo => rounds.Count;
+        public override float RefillSeconds => rounds.SecondsToNext;
+        public override void AddAmmo(int amount) => rounds.Add(amount);
 
         void Awake() => targeting = GetComponent<PlayerTargeting>();
 
@@ -93,6 +98,7 @@ namespace CoopGame
         {
             // The server only lets volleys from the player's own shoulder through (slack for latency).
             if (IsServer && !IsOwner && (start - transform.position).sqrMagnitude > 9f) return;
+            NotifyAttack();
 
             count = Mathf.Clamp(count, 0, RocketsPerVolley);
             var references = new[] { first, second, third };
@@ -158,6 +164,10 @@ namespace CoopGame
             if (!IsOwner) PlayBlast(point);
         }
 
-        void PlayBlast(Vector3 point) => ExplosionEffect.Spawn(point, blastRadius, fireMaterial, coreMaterial, cameraShake);
+        void PlayBlast(Vector3 point)
+        {
+            ExplosionEffect.Spawn(point, blastRadius, fireMaterial, coreMaterial, cameraShake);
+            SoundManager.PlayImpact(ImpactSound.Explosion, point);
+        }
     }
 }

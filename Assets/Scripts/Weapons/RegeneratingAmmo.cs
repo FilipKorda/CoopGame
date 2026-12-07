@@ -28,6 +28,8 @@ namespace CoopGame
 
         public int Count => count < 0 ? max : count;
         public int Max => max;
+        /// <summary>Seconds until the next one comes back (0 = full).</summary>
+        public float SecondsToNext => Count >= max ? 0f : Mathf.Max(0f, regenInterval - timer);
         public bool IsEmpty => Count <= 0;
 
         /// <summary>Spends one if there's any left.</summary>
