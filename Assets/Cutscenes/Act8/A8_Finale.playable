@@ -1589,6 +1589,41 @@ MonoBehaviour:
     m_DisplayName: "Opiekun 1: Dlaczego pan zamilk\u0142?"
   m_Markers:
     m_Objects: []
+--- !u!114 &-8517258657837661872
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d085278aa893c48882fc90a8c21ca6, type: 3}
+  m_Name: CutsceneMoveClip
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneMoveClip
+  from:
+    exposedName: 95069a3ad559a7f4d9f94191062fc93f
+    defaultValue: {fileID: 0}
+  to:
+    exposedName: c91bdb1cfd6ddc54a9002f7502ea59f2
+    defaultValue: {fileID: 0}
+  startOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: 0, y: 0, z: 0}
+  curveThrough:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  fixedHeight: 0
+  height: 0
+  easing: 0
+  arcHeight: 0
+  stepBob: 0
+  stepLength: 0.75
+  tumble: 0
+  facing: 2
+  lookAt:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  turnTime: 0.35
 --- !u!114 &-8429942807265230008
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2005,7 +2040,7 @@ MonoBehaviour:
     m_Start: 6.05
     m_ClipIn: 0
     m_Asset: {fileID: 6729158210903569728}
-    m_Duration: 73.95
+    m_Duration: 38.900000000000006
     m_TimeScale: 1
     m_ParentTrack: {fileID: -6873132703387684484}
     m_EaseInDuration: 0
@@ -2070,6 +2105,144 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: stoi
+  - m_Version: 1
+    m_Start: 44.95
+    m_ClipIn: 0
+    m_Asset: {fileID: -6056290526368915192}
+    m_Duration: 1.1999999999999957
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -6873132703387684484}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: "podchodzi do sto\u0142u"
+  - m_Version: 1
+    m_Start: 46.199999999999996
+    m_ClipIn: 0
+    m_Asset: {fileID: 8294364417379627989}
+    m_Duration: 33.79999999999901
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -6873132703387684484}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: stoi przy stole
   m_Markers:
     m_Objects: []
 --- !u!114 &-6795801890328854456
@@ -2267,7 +2440,7 @@ MonoBehaviour:
   height: 0
   easing: 0
   arcHeight: 0
-  stepBob: 0.05
+  stepBob: 0
   stepLength: 0.8
   tumble: 0
   facing: 0
@@ -2310,6 +2483,41 @@ MonoBehaviour:
     exposedName: 
     defaultValue: {fileID: 0}
   turnTime: 0.3
+--- !u!114 &-6056290526368915192
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d085278aa893c48882fc90a8c21ca6, type: 3}
+  m_Name: CutsceneMoveClip
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneMoveClip
+  from:
+    exposedName: 638ab768fc294094986dbecf6ad729d5
+    defaultValue: {fileID: 0}
+  to:
+    exposedName: 80383886ee6a6d643b39bf2bde3b2c56
+    defaultValue: {fileID: 0}
+  startOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: 0, y: 0, z: 0}
+  curveThrough:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  fixedHeight: 0
+  height: 0
+  easing: 0
+  arcHeight: 0
+  stepBob: 0
+  stepLength: 0.75
+  tumble: 0
+  facing: 2
+  lookAt:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  turnTime: 0.35
 --- !u!114 &-6019005088822995905
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2489,6 +2697,41 @@ MonoBehaviour:
   m_Markers:
     m_Objects: []
   m_PostPlaybackState: 0
+--- !u!114 &-5029721190451294481
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d085278aa893c48882fc90a8c21ca6, type: 3}
+  m_Name: CutsceneMoveClip
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneMoveClip
+  from:
+    exposedName: 0177aa2ec07035c41bc974610f9d9801
+    defaultValue: {fileID: 0}
+  to:
+    exposedName: db2a9578d6cebc3409b0613e0c56cf3a
+    defaultValue: {fileID: 0}
+  startOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: 0, y: 0, z: 0}
+  curveThrough:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  fixedHeight: 0
+  height: 0
+  easing: 2
+  arcHeight: 0
+  stepBob: 0
+  stepLength: 0.75
+  tumble: 0
+  facing: 2
+  lookAt:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  turnTime: 0.35
 --- !u!114 &-4923766972458436483
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2719,8 +2962,8 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
+    m_PostExtrapolationTime: Infinity
+    m_PreExtrapolationTime: 78
     m_DisplayName: "\u015Bciemnienie, potem napisy ko\u0144cowe"
   m_Markers:
     m_Objects: []
@@ -2870,15 +3113,15 @@ MonoBehaviour:
     exposedName: 98188962464481341ba3c981c4ad8dd8
     defaultValue: {fileID: 0}
   startOffset: {x: 0, y: 0, z: 0}
-  endOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: -0.29745892, y: 0, z: -0.4958738}
   curveThrough:
     exposedName: 
     defaultValue: {fileID: 0}
   fixedHeight: 0
   height: 0
-  easing: 0
+  easing: 1
   arcHeight: 0
-  stepBob: 0.06
+  stepBob: 0
   stepLength: 0.8
   tumble: 0
   facing: 0
@@ -3063,7 +3306,7 @@ MonoBehaviour:
     m_Start: 1.4
     m_ClipIn: 0
     m_Asset: {fileID: -2067543847973353630}
-    m_Duration: 3.4
+    m_Duration: 2.266666638137888
     m_TimeScale: 1
     m_ParentTrack: {fileID: -1178071681912797252}
     m_EaseInDuration: 0
@@ -3818,6 +4061,75 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: stoi
+  - m_Version: 1
+    m_Start: 3.666666638137888
+    m_ClipIn: 0
+    m_Asset: {fileID: -220792382735120881}
+    m_Duration: 1.1333333618621118
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -1178071681912797252}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: idzie do Player 0 (1) (zwalnia)
   m_Markers:
     m_Objects: []
 --- !u!114 &-750382499484101242
@@ -3891,16 +4203,51 @@ MonoBehaviour:
     exposedName: 64cfb722a66459640b9af83bdcfe0504
     defaultValue: {fileID: 0}
   startOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: 0.37927812, y: 0, z: -0.37051636}
+  curveThrough:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  fixedHeight: 0
+  height: 0
+  easing: 1
+  arcHeight: 0
+  stepBob: 0
+  stepLength: 0.8
+  tumble: 0
+  facing: 0
+  lookAt:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  turnTime: 0.3
+--- !u!114 &-220792382735120881
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d085278aa893c48882fc90a8c21ca6, type: 3}
+  m_Name: CutsceneMoveClip
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneMoveClip
+  from:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  to:
+    exposedName: 98188962464481341ba3c981c4ad8dd8
+    defaultValue: {fileID: 0}
+  startOffset: {x: 0, y: 0, z: 0}
   endOffset: {x: 0, y: 0, z: 0}
   curveThrough:
     exposedName: 
     defaultValue: {fileID: 0}
   fixedHeight: 0
   height: 0
-  easing: 0
+  easing: 3
   arcHeight: 0
-  stepBob: 0.06
-  stepLength: 0.8
+  stepBob: 0
+  stepLength: 0.75
   tumble: 0
   facing: 0
   lookAt:
@@ -4142,7 +4489,7 @@ MonoBehaviour:
     m_Start: 1.6
     m_ClipIn: 0
     m_Asset: {fileID: -442475954110612420}
-    m_Duration: 3.4
+    m_Duration: 2.2666665730392856
     m_TimeScale: 1
     m_ParentTrack: {fileID: 451312792545295017}
     m_EaseInDuration: 0
@@ -4897,6 +5244,75 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: stoi
+  - m_Version: 1
+    m_Start: 3.8666665730392857
+    m_ClipIn: 0
+    m_Asset: {fileID: 5986988168776397883}
+    m_Duration: 1.1333334269607143
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 451312792545295017}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: idzie do Player 1 (1) (zwalnia)
   m_Markers:
     m_Objects: []
 --- !u!114 &684538034476894472
@@ -4991,7 +5407,7 @@ MonoBehaviour:
     m_DisplayName: Active
   m_Markers:
     m_Objects: []
-  m_PostPlaybackState: 1
+  m_PostPlaybackState: 3
 --- !u!114 &916860154277970910
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5130,8 +5546,8 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 0
-    m_PreExtrapolationTime: 0
+    m_PostExtrapolationTime: Infinity
+    m_PreExtrapolationTime: 73
     m_DisplayName: otoczenie czerwienieje
   m_Markers:
     m_Objects: []
@@ -5451,7 +5867,7 @@ MonoBehaviour:
     m_DisplayName: Active
   m_Markers:
     m_Objects: []
-  m_PostPlaybackState: 0
+  m_PostPlaybackState: 3
 --- !u!114 &2665586765065519128
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5489,7 +5905,7 @@ MonoBehaviour:
     m_Start: 44
     m_ClipIn: 0
     m_Asset: {fileID: 9002743425441328263}
-    m_Duration: 0.7999999999999972
+    m_Duration: 1
     m_TimeScale: 1
     m_ParentTrack: {fileID: 2902102411666781376}
     m_EaseInDuration: 0
@@ -5555,10 +5971,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: "k\u0142adzie na stole"
   - m_Version: 1
-    m_Start: 44.85
+    m_Start: 45.05
     m_ClipIn: 0
     m_Asset: {fileID: -6596441816110528353}
-    m_Duration: 1.75
+    m_Duration: 1.500000000000007
     m_TimeScale: 1
     m_ParentTrack: {fileID: 2902102411666781376}
     m_EaseInDuration: 0
@@ -5627,7 +6043,7 @@ MonoBehaviour:
     m_Start: 46.6
     m_ClipIn: 0
     m_Asset: {fileID: 9039093171067135392}
-    m_Duration: 1
+    m_Duration: 0.8999999999999986
     m_TimeScale: 1
     m_ParentTrack: {fileID: 2902102411666781376}
     m_EaseInDuration: 0
@@ -5693,10 +6109,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: prezydent go podnosi
   - m_Version: 1
-    m_Start: 47.65
+    m_Start: 47.55
     m_ClipIn: 0
     m_Asset: {fileID: 1412519100830897344}
-    m_Duration: 32.35
+    m_Duration: 25.450000000000003
     m_TimeScale: 1
     m_ParentTrack: {fileID: 2902102411666781376}
     m_EaseInDuration: 0
@@ -5761,6 +6177,177 @@ MonoBehaviour:
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
     m_DisplayName: prezydent czyta
+  - m_Version: 1
+    m_Start: 73.05
+    m_ClipIn: 0
+    m_Asset: {fileID: -5029721190451294481}
+    m_Duration: 0.25
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 2902102411666781376}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: zamach
+  - m_Version: 1
+    m_Start: 73.31
+    m_ClipIn: 0
+    m_Asset: {fileID: 5625593869504059154}
+    m_Duration: 0.539999999999992
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 2902102411666781376}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: odrzuca na bok
+  - m_Version: 1
+    m_Start: 73.86
+    m_ClipIn: 0
+    m_Asset: {fileID: -8517258657837661872}
+    m_Duration: 6.139999999999006
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 2902102411666781376}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: "le\u017Cy na pod\u0142odze"
   m_Markers:
     m_Objects: []
 --- !u!114 &3055309882984190556
@@ -7043,7 +7630,7 @@ MonoBehaviour:
     m_Start: 72.6
     m_ClipIn: 0
     m_Asset: {fileID: 3807364536255074194}
-    m_Duration: 0.8000000000000114
+    m_Duration: 0.8500000000000085
     m_TimeScale: 1
     m_ParentTrack: {fileID: 4907956344131308367}
     m_EaseInDuration: 0
@@ -7109,10 +7696,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: stoi
   - m_Version: 1
-    m_Start: 73.4
+    m_Start: 73.5
     m_ClipIn: 0
     m_Asset: {fileID: 236176751533052100}
-    m_Duration: 1.5
+    m_Duration: 0.7999999999999972
     m_TimeScale: 1
     m_ParentTrack: {fileID: 4907956344131308367}
     m_EaseInDuration: 0
@@ -7178,10 +7765,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: najazd na oczy
   - m_Version: 1
-    m_Start: 74.95
+    m_Start: 74.31
     m_ClipIn: 0
     m_Asset: {fileID: -4128610181859847196}
-    m_Duration: 5.049999999999997
+    m_Duration: 5.689999999999003
     m_TimeScale: 1
     m_ParentTrack: {fileID: 4907956344131308367}
     m_EaseInDuration: 0
@@ -7358,6 +7945,76 @@ MonoBehaviour:
   speakerColor: {r: 1, g: 1, b: 1, a: 1}
   key: dlg.A8_Finale.20
   speakerKey: 
+--- !u!114 &5625593869504059154
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d085278aa893c48882fc90a8c21ca6, type: 3}
+  m_Name: CutsceneMoveClip
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneMoveClip
+  from:
+    exposedName: b56af84e65fd2dd479126b66823d611b
+    defaultValue: {fileID: 0}
+  to:
+    exposedName: 47b8049f21d815f4f9866affab301d07
+    defaultValue: {fileID: 0}
+  startOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: 0, y: 0, z: 0}
+  curveThrough:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  fixedHeight: 0
+  height: 0
+  easing: 2
+  arcHeight: 0.3
+  stepBob: 0
+  stepLength: 0.75
+  tumble: 360
+  facing: 2
+  lookAt:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  turnTime: 0.35
+--- !u!114 &5986988168776397883
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d085278aa893c48882fc90a8c21ca6, type: 3}
+  m_Name: CutsceneMoveClip
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneMoveClip
+  from:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  to:
+    exposedName: 64cfb722a66459640b9af83bdcfe0504
+    defaultValue: {fileID: 0}
+  startOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: 0, y: 0, z: 0}
+  curveThrough:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  fixedHeight: 0
+  height: 0
+  easing: 3
+  arcHeight: 0
+  stepBob: 0
+  stepLength: 0.75
+  tumble: 0
+  facing: 0
+  lookAt:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  turnTime: 0.3
 --- !u!114 &6041205339082670707
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -7584,6 +8241,41 @@ MonoBehaviour:
     exposedName: 
     defaultValue: {fileID: 0}
   turnTime: 0.3
+--- !u!114 &8294364417379627989
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d085278aa893c48882fc90a8c21ca6, type: 3}
+  m_Name: CutsceneMoveClip
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneMoveClip
+  from:
+    exposedName: 0d3e9c85aee07fa488549841f2e06b13
+    defaultValue: {fileID: 0}
+  to:
+    exposedName: c1a109e1c2b18724c9898bdaef41b9d6
+    defaultValue: {fileID: 0}
+  startOffset: {x: 0, y: 0, z: 0}
+  endOffset: {x: 0, y: 0, z: 0}
+  curveThrough:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  fixedHeight: 0
+  height: 0
+  easing: 0
+  arcHeight: 0
+  stepBob: 0
+  stepLength: 0.75
+  tumble: 0
+  facing: 2
+  lookAt:
+    exposedName: 
+    defaultValue: {fileID: 0}
+  turnTime: 0.35
 --- !u!114 &9002743425441328263
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -7610,7 +8302,7 @@ MonoBehaviour:
   fixedHeight: 0
   height: 0
   easing: 0
-  arcHeight: 0.25
+  arcHeight: 0.12
   stepBob: 0
   stepLength: 0.8
   tumble: 0
@@ -7645,7 +8337,7 @@ MonoBehaviour:
   fixedHeight: 0
   height: 0
   easing: 0
-  arcHeight: 0.15
+  arcHeight: 0.06
   stepBob: 0
   stepLength: 0.8
   tumble: 0
