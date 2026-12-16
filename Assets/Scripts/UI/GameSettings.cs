@@ -163,6 +163,9 @@ namespace CoopGame
 
         static void OnBeginCamera(ScriptableRenderContext context, Camera camera)
         {
+            // The hook outlives Play Mode in the editor (no domain reload on exit): never touch edit-mode cameras,
+            // otherwise the Game view keeps writing the cached play values back over the scene's own settings.
+            if (!Application.isPlaying) { cameraDefaults.Clear(); return; }
             if (camera.cameraType != CameraType.Game || !camera.TryGetComponent<UniversalAdditionalCameraData>(out var data)) return;
             int id = camera.GetInstanceID();
             if (!cameraDefaults.TryGetValue(id, out var d))
