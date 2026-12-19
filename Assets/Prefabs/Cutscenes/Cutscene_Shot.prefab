@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9172587970076582410}
   - component: {fileID: 3918940701509283458}
   - component: {fileID: 6489343324661957094}
+  - component: {fileID: 6525850314224877222}
   m_Layer: 0
   m_Name: Cutscene_Shot
   m_TagString: Untagged
@@ -210,3 +211,17 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!114 &6525850314224877222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6660176224718512435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebab7e4dcff6feb4192987148b035db3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.CutsceneShot
+  look: Cannonball
+  lookScale: 0
