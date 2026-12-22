@@ -132,14 +132,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2358603254
+  GlobalObjectIdHash: 2946379458
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -171,7 +171,7 @@ MonoBehaviour:
   debrisSize: 0.3
   debrisColor: {r: 0.7, g: 0.45, b: 0.2, a: 1}
   debrisLifetime: 1.2
-  boltDrop: 5
+  boltDrop: 3
   healthDrop: 0
   shockColor: {r: 0.3, g: 0.85, b: 1, a: 1}
   bleedColor: {r: 0.3, g: 0, b: 0.03, a: 1}
@@ -294,6 +294,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31159a5e45d2b0446a3ac10ce8ca0522, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoopGame.DamageableSounds
+  playHurt: 0
+  hurtSound: 107
+  hurtVariants: 1
+  hurtVolume: 1
   playBreak: 1
   breakSound: 31
   breakVolume: 1
