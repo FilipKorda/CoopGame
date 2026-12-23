@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3774636649771021763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6000361993280452587}
+  - component: {fileID: 2908129297806136149}
+  m_Layer: 0
+  m_Name: Fx_ShotgunBlast
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6000361993280452587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3774636649771021763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2908129297806136149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3774636649771021763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d70071b8c5aed44418c2a91f26a12f54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.ShotgunBlastEffect
+  cubeMesh: {fileID: 4300000, guid: e773b40c3966a7c4c8523d3326619342, type: 2}
+  puffMesh: {fileID: 4300000, guid: 95593e6e972920c4590b854f6ee79e5f, type: 2}
+  frameMaterial: {fileID: 2100000, guid: a545ab054cf4ac644b124551556fbaf8, type: 2}
+  frameCoreMaterial: {fileID: 2100000, guid: ab9877c0eec2fb747b2d1f301b64ce7c, type: 2}
+  shardMaterial: {fileID: 2100000, guid: 0c7739963642d31408afeeee3c5890b9, type: 2}
+  dustMaterial: {fileID: 2100000, guid: fb5e2e2d5237383439bbececb1faa08b, type: 2}
+  frames: 4
+  frameDelay: 0.035
+  frameTravel: 0.3
+  frameCube: 0.11
+  frameStartHalf: 0.15
+  frameWidth: 0.6
+  shards: 24
+  shardSpeed: {x: 12, y: 22}
+  shardLife: 0.35
+  shardSize: 0.08
+  dust: 7
+  dustSize: 0.38
+  dustLife: 0.55

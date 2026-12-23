@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8430499403814644665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3551481453125669697}
+  - component: {fileID: 3041964133629530847}
+  m_Layer: 0
+  m_Name: GrabBeam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3551481453125669697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8430499403814644665}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3041964133629530847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8430499403814644665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 743b568e01eb93847bd70011dff72ffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoopGame.GrabBeamFx
+  ribbonMaterial: {fileID: 2100000, guid: caa04242b310e664faa12df5b421ea30, type: 2}
+  strandMaterial: {fileID: 2100000, guid: c8e7e251dd748ed4591f00734d018d19, type: 2}
+  flareMaterial: {fileID: 2100000, guid: 626c13b6f1ba95f4f8fb2435fe310ee7, type: 2}
+  sourceOffset: 0.915
+  width: 0.055
+  pointsPerMetre: 7
+  bowAmount: 0.12
+  bowResponse: 7
+  sway: 0.03
+  swaySpeed: 1.7
+  strandCount: 2
+  strandWidth: 0.014
+  strandRadius: 0.045
+  strandTwist: 0.55
+  strandSpin: 0.5
+  sourceFlareSize: 0.16
+  targetFlareSize: 0.34
+  shootTime: 0.12
+  fadeTime: 0.18
