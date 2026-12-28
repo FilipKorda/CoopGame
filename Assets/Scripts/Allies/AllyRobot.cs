@@ -200,7 +200,7 @@ namespace CoopGame
         void ThrowRpc(Vector3 start, Vector3 velocity, int id)
         {
             inFlight[id] = GrenadeProjectile.Spawn(this, id, start, velocity, grenadeGravity, 0.1f,
-                grenadeMaterial, grenadeBandMaterial, grenadeSize, transform);
+                grenadeMaterial, grenadeBandMaterial, grenadeSize, transform, "Grenade");
         }
 
         public void OnGrenadeImpact(int id, Vector3 point)
