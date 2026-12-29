@@ -191,15 +191,15 @@ namespace CoopGame
             {
                 // Mouse look only while the cursor is captured, so UI clicks don't spin the camera.
                 if (Cursor.lockState != CursorLockMode.Locked) return;
-                look *= mouseSensitivity;
+                look *= mouseSensitivity * GameSettings.LookFactor(GameSettings.MouseSensitivity);
             }
             else
             {
-                look *= gamepadSensitivity * dt;
+                look *= gamepadSensitivity * GameSettings.LookFactor(GameSettings.PadSensitivity) * dt;
             }
 
             yaw += look.x;
-            pitch += invertY ? look.y : -look.y;
+            pitch += invertY != GameSettings.InvertY ? look.y : -look.y; // player setting flips the rig's own choice
             pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
             lastLookInputTime = Time.time;
         }
