@@ -104,6 +104,8 @@ namespace CoopGame
         public PlayableDirector Director => director;
         /// <summary>Length of the Timeline in seconds (0 = no Timeline).</summary>
         public double Duration => director != null && director.playableAsset != null ? director.playableAsset.duration : 0.0;
+        /// <summary>An opening cutscene: starts by itself when its level has loaded.</summary>
+        public bool StartsWithScene => startMode == StartMode.SceneStart;
         public bool PlayOnce => playOnce;
         public int WaitForPlayers => waitForPlayers;
         public bool BlackWhileWaiting => blackWhileWaiting;

@@ -6,7 +6,7 @@ namespace CoopGame
 {
     /// <summary>
     /// A blast for cutscenes: keep the object switched off and switch it on with a Timeline Activation clip; at
-    /// that moment it explodes here (the game's explosion effect), shakes cutscene cameras that have a Cinemachine
+    /// that moment it explodes here (its particle effect, or else the game's placeholder explosion), shakes cutscene cameras that have a Cinemachine
     /// Impulse Listener, and optionally blows <see cref="debrisFrom"/> apart into chunks (hide that object with
     /// the Timeline at the same moment). Only a picture: it runs on every machine, like the rest of the Timeline.
     /// In the editor (Timeline preview) it only draws the fireball at full size while it's switched on.
@@ -19,6 +19,14 @@ namespace CoopGame
         [SerializeField] Material coreMaterial;
         [Tooltip("Shake for cutscene cameras with a Cinemachine Impulse Listener (needs a Cinemachine Impulse Source here).")]
         [SerializeField] float shake = 0.5f;
+        [Tooltip("Sounds played where it goes off (play mode only); empty = silent.")]
+        [SerializeField] ImpactSound[] sounds = new ImpactSound[0];
+
+        [Header("Particles")]
+        [Tooltip("Optional particle effect (made for radius 2.5, scaled by radius / 2.5). Set: it replaces the placeholder cube fireball; it is spawned on its own, so it outlives this object's short Activation clip.")]
+        [SerializeField] GameObject particles;
+        [Tooltip("Seconds before the spawned particle effect is removed.")]
+        [SerializeField] float particleLife = 6f;
 
         [Header("Debris")]
         [Tooltip("Optional: what this blast destroys. Chunks in its material fly off from inside its shape.")]
@@ -38,8 +46,15 @@ namespace CoopGame
                 RenderPipelineManager.beginCameraRendering += DrawPreview;
                 return;
             }
-            ExplosionEffect.Spawn(transform.position, radius, fireMaterial, coreMaterial, 0f);
+            if (particles != null)
+            {
+                var fx = Instantiate(particles, transform.position, Quaternion.identity);
+                fx.transform.localScale = Vector3.one * (radius / 2.5f);
+                Destroy(fx, particleLife);
+            }
+            else ExplosionEffect.Spawn(transform.position, radius, fireMaterial, coreMaterial, 0f);
             if (TryGetComponent(out CinemachineImpulseSource impulse)) impulse.GenerateImpulseWithForce(shake);
+            if (sounds != null) foreach (var s in sounds) SoundManager.PlayImpact(s, transform.position);
             if (debrisFrom != null) SpawnDebris();
         }
 
