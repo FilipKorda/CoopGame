@@ -141,6 +141,7 @@ namespace CoopGame
         void ExplodeRpc(Vector3 center)
         {
             ExplosionEffect.Spawn(center, blastRadius, fireMaterial, coreMaterial, cameraShake);
+            SoundManager.PlayImpact(ImpactSound.DynamiteBlast, center);
         }
 
         void UpdateVisuals()

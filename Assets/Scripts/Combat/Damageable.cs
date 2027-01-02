@@ -49,6 +49,8 @@ namespace CoopGame
         [SerializeField] Renderer[] flashRenderers;
         [SerializeField] Color flashColor = Color.white;
         [SerializeField] float flashDuration = 0.1f;
+        [Tooltip("The visible model's renderers when they only have a multiplied tint (_BaseColor of the Stylized Low Poly shader, no main colour): they show the flash, shock, bleed, ice and faction colours. flashRenderers then holds the old, switched off body (centre and material of the debris).")]
+        [SerializeField] Renderer[] modelRenderers;
 
         [Header("Break")]
         [SerializeField] int debrisCount = 6;
@@ -79,6 +81,7 @@ namespace CoopGame
         readonly NetworkVariable<bool> bleeding = new();
 
         Color[] baseColors;
+        bool[] hasColor; // per flash renderer: has a main colour for material.color (Stylized Low Poly has none; modelRenderers tint those)
         float flashUntil;
         int pendingShockDamage;
         float shockEndsAt;
@@ -92,12 +95,34 @@ namespace CoopGame
         float nextDeflectTime;
         Color statusTint;
         float statusTintAmount;
+        static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        static readonly int ColorId = Shader.PropertyToID("_Color");
+        MaterialPropertyBlock modelBlock;
+        Vector4 modelTint = Vector4.one;
+        Color modelBase = Color.white;
+        bool broken;
+        Renderer[] glowParts;
+        Color glowColor;
+        float glowAmount, shownGlow;
+        MaterialPropertyBlock glowBlock;
 
         /// <summary>Raised on the server after a hit lands, with the hit direction (enemies use it for knockback).</summary>
         public event Action<Vector3> Damaged;
 
         /// <summary>Raised on the server when health hits zero, before the object breaks and despawns.</summary>
         public event Action<Vector3> Died;
+
+        /// <summary>Raised on every client when its health drops (a hit, a shock, a bleed).</summary>
+        public event Action Hurt;
+
+        /// <summary>Raised on every client as it breaks, with the hit direction, right before it despawns (a model can stay behind as a corpse).</summary>
+        public event Action<Vector3> Broken;
+
+        /// <summary>Raised on every client when a hit it is immune to bounces off (a wrench on a metal crate), with the face that was hit.</summary>
+        public event Action<Vector3> Deflected;
+
+        /// <summary>Middle of the visible body (where it breaks apart).</summary>
+        public Vector3 Center => BreakCenter();
 
         public bool IsDead => health.Value <= 0;
         public bool IsShocked => shocked.Value;
@@ -114,8 +139,12 @@ namespace CoopGame
             health.OnValueChanged += OnHealthChanged;
 
             baseColors = new Color[flashRenderers.Length];
+            hasColor = new bool[flashRenderers.Length];
             for (int i = 0; i < flashRenderers.Length; i++)
-                baseColors[i] = flashRenderers[i].material.color;
+            {
+                hasColor[i] = HasMainColor(flashRenderers[i]);
+                if (hasColor[i]) baseColors[i] = flashRenderers[i].material.color;
+            }
         }
 
         public override void OnNetworkDespawn()
@@ -137,12 +166,21 @@ namespace CoopGame
         /// <summary>Every client: the body's own colour from now on (e.g. a police enemy painted blue); hit flashes and tints still show over it.</summary>
         public void SetBaseColor(Color color)
         {
+            modelBase = color * 2f; // the model's tint multiplies its own (mid-tone) colours
             for (int i = 0; i < flashRenderers.Length; i++)
             {
-                if (flashRenderers[i] == null) continue;
+                if (!HasMainColor(flashRenderers[i])) continue;
                 flashRenderers[i].material.color = color;
                 if (baseColors != null && i < baseColors.Length) baseColors[i] = color;
             }
+        }
+
+        /// <summary>Every client: some parts of the model light up (a fist about to strike); 0 clears it. Hit flashes still show over it.</summary>
+        public void SetPartGlow(Renderer[] parts, Color color, float amount)
+        {
+            glowParts = parts;
+            glowColor = color;
+            glowAmount = amount;
         }
 
         public bool IsVulnerableTo(DamageTypes type) => (vulnerableTo & type) != 0;
@@ -231,7 +269,11 @@ namespace CoopGame
 
         void OnHealthChanged(int previous, int current)
         {
-            if (current < previous) flashUntil = Time.time + flashDuration;
+            if (current < previous)
+            {
+                flashUntil = Time.time + flashDuration;
+                Hurt?.Invoke();
+            }
         }
 
         void Update()
@@ -257,11 +299,13 @@ namespace CoopGame
             float bleedPulse = bleeding.Value ? 0.4f + 0.3f * Mathf.Sin(Time.time * 8f) : 0f;
             for (int i = 0; i < flashRenderers.Length; i++)
             {
+                if (!hasColor[i]) continue;
                 Color body = Color.Lerp(baseColors[i], statusTint, statusTintAmount);
                 flashRenderers[i].material.color = flashing ? flashColor
                     : shockFlicker ? shockColor
                     : Color.Lerp(body, bleedColor, bleedPulse);
             }
+            UpdateModelTint(flashing, shockFlicker, bleedPulse);
 
             if (shocked.Value && Time.time >= nextSparkTime)
             {
@@ -275,10 +319,32 @@ namespace CoopGame
             }
         }
 
+        /// <summary>The same colours on the model, as a multiplied tint (above 1 brightens it: a flash has to light up dark parts).</summary>
+        void UpdateModelTint(bool flashing, bool shockFlicker, float bleedPulse)
+        {
+            if (broken || modelRenderers == null || modelRenderers.Length == 0) return;
+            Color tint = flashing ? flashColor * 4f
+                : shockFlicker ? shockColor * 3f
+                : Color.Lerp(Color.Lerp(modelBase, statusTint * 1.8f, statusTintAmount), bleedColor * 2f, bleedPulse);
+            if ((Vector4)tint == modelTint && glowAmount <= 0f && shownGlow <= 0f) return;
+            modelTint = tint;
+            shownGlow = glowAmount;
+            // No block at all in its own colours, so the GPU Resident Drawer can batch it.
+            modelBlock ??= new MaterialPropertyBlock();
+            modelBlock.SetVector(BaseColorId, modelTint);
+            foreach (var r in modelRenderers)
+                if (r != null) r.SetPropertyBlock(tint == Color.white ? null : modelBlock);
+            if (glowAmount <= 0f || glowParts == null || flashing) return;
+            glowBlock ??= new MaterialPropertyBlock();
+            glowBlock.SetVector(BaseColorId, Color.Lerp(tint, glowColor * 3f, glowAmount));
+            foreach (var r in glowParts)
+                if (r != null) r.SetPropertyBlock(glowBlock);
+        }
+
         void SpawnSpark()
         {
             if (flashRenderers.Length == 0) return;
-            if (sparkMaterial == null) sparkMaterial = new Material(flashRenderers[0].sharedMaterial) { color = shockColor };
+            if (sparkMaterial == null) sparkMaterial = EffectMaterial(shockColor);
 
             Bounds bounds = flashRenderers[0].bounds;
             var spark = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -295,7 +361,7 @@ namespace CoopGame
         void SpawnDrip()
         {
             if (flashRenderers.Length == 0) return;
-            if (bleedMaterial == null) bleedMaterial = new Material(flashRenderers[0].sharedMaterial) { color = bloodColor };
+            if (bleedMaterial == null) bleedMaterial = EffectMaterial(bloodColor);
 
             Bounds bounds = flashRenderers[0].bounds;
             var drop = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -332,13 +398,18 @@ namespace CoopGame
         void DeflectRpc(Vector3 hitDirection)
         {
             flashUntil = Time.time + flashDuration;
-            if (flashRenderers.Length == 0) return;
-            if (deflectMaterial == null) deflectMaterial = new Material(flashRenderers[0].sharedMaterial) { color = deflectColor };
+            if (flashRenderers.Length == 0)
+            {
+                Deflected?.Invoke(transform.position);
+                return;
+            }
+            if (deflectMaterial == null) deflectMaterial = EffectMaterial(deflectColor);
 
             // Sparks bounce off the face that was hit, back towards the attacker.
             Vector3 back = hitDirection.sqrMagnitude > 0.0001f ? -hitDirection.normalized : Vector3.up;
             Bounds bounds = flashRenderers[0].bounds;
             Vector3 face = bounds.center + Vector3.Scale(back, bounds.extents);
+            Deflected?.Invoke(face);
             for (int i = 0; i < 7; i++)
             {
                 var spark = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -356,14 +427,37 @@ namespace CoopGame
         [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
         void BreakRpc(Vector3 hitDirection)
         {
+            broken = true;
+            Broken?.Invoke(hitDirection);
             SpawnDebris(hitDirection);
+        }
+
+        /// <summary>Does the renderer's material have a main colour for material.color ([MainColor] or _Color)? The Stylized Low Poly shader has neither.</summary>
+        static bool HasMainColor(Renderer r)
+        {
+            var material = r != null ? r.sharedMaterial : null;
+            if (material == null) return false;
+            if (material.HasProperty(ColorId)) return true;
+            var shader = material.shader;
+            for (int i = 0; i < shader.GetPropertyCount(); i++)
+                if ((shader.GetPropertyFlags(i) & UnityEngine.Rendering.ShaderPropertyFlags.MainColor) != 0) return true;
+            return false;
+        }
+
+        /// <summary>A copy of the body's material in <paramref name="color"/> (sparks, drips, debris), from the first flash renderer with a main colour.</summary>
+        Material EffectMaterial(Color color)
+        {
+            Renderer source = flashRenderers.Length > 0 ? flashRenderers[0] : null;
+            foreach (var r in flashRenderers)
+                if (HasMainColor(r)) { source = r; break; }
+            return new Material(source != null ? source.sharedMaterial : null) { color = color };
         }
 
         Vector3 BreakCenter() => flashRenderers.Length > 0 ? flashRenderers[0].bounds.center : transform.position;
 
         void SpawnDebris(Vector3 hitDirection)
         {
-            var material = new Material(flashRenderers.Length > 0 ? flashRenderers[0].sharedMaterial : null) { color = debrisColor };
+            var material = EffectMaterial(debrisColor);
             Vector3 center = BreakCenter();
 
             // Debris bursts upwards; it mustn't shove physics crates stacked on this one (they should just drop).

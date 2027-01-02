@@ -57,6 +57,9 @@ namespace CoopGame
         /// <summary>False while the wrench is flying; no attacks of any kind until it's back.</summary>
         public bool HasWrench => inFlight == null;
 
+        /// <summary>When the wrench was last thrown on this client (every client), for the arm animation.</summary>
+        public float LastThrowTime { get; private set; } = float.NegativeInfinity;
+
         void Awake()
         {
             targeting = GetComponent<PlayerTargeting>();
@@ -111,6 +114,7 @@ namespace CoopGame
 
         void StartFlight(Vector3 origin, Targetable target, Vector3 direction, bool reportsHits)
         {
+            LastThrowTime = Time.time;
             if (inFlight != null) Destroy(inFlight.gameObject);
             // PlayerWeapons hides the held wrench while HasWrench is false.
             inFlight = ThrownWrench.Launch(this, melee.WeaponPivot, origin, target, direction, reportsHits, flight);

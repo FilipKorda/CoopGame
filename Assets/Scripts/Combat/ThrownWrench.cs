@@ -70,6 +70,8 @@ namespace CoopGame
             {
                 if (reportsHits && target != null && target.IsTargetable && target.Damageable != null)
                     thrower.ReportHit(target.Damageable, (targetPoint - hand.position).normalized);
+                // every client flies its own copy, so each plays the hit itself
+                SoundManager.PlayImpact(target != null && target.Damageable != null ? ImpactSound.WrenchHit : ImpactSound.WrenchClang, transform.position);
                 returning = true;
             }
             else if (flightTime > settings.MaxOutboundTime)
@@ -87,6 +89,7 @@ namespace CoopGame
                 var damageable = hit.collider.GetComponentInParent<Damageable>();
                 if (reportsHits && damageable != null && damageable.IsSpawned && !damageable.IsDead)
                     thrower.ReportHit(damageable, direction);
+                SoundManager.PlayImpact(damageable != null ? ImpactSound.WrenchHit : ImpactSound.WrenchClang, hit.point);
                 returning = true;
                 return;
             }

@@ -49,6 +49,8 @@ namespace CoopGame
         [SerializeField] float slamStrikeSwingTime = 0.08f;
         [SerializeField] float slamImpactHold = 0.3f;
         [SerializeField] float slamCameraShake = 0.35f;
+        [Tooltip("Material of the slam shockwave (empty = the wrench model's first material).")]
+        [SerializeField] Material slamMaterial;
 
         PlayerMovement movement;
         PlayerHealth health;
@@ -71,6 +73,14 @@ namespace CoopGame
 
         /// <summary>The held wrench (its meshes are children); thrown copies are made from it.</summary>
         public Transform WeaponPivot => weaponPivot;
+
+        // For the arm animation (PlayerWeaponPose), on every client.
+        public float SwingAge => Time.time - swingStartTime;
+        public float SwingDuration => swingDuration;
+        /// <summary>Slam: 0 = none, 1 = wrench raised overhead, 2 = striking down, 3 = held in the ground after impact.</summary>
+        /// <summary>Damage of one wrench hit, for the HUD.</summary>
+        public int Damage => damage;
+        public int SlamPhaseForVisuals => (int)slamVisual;
 
         void Awake()
         {
@@ -140,6 +150,7 @@ namespace CoopGame
         {
             Vector3 center = HitCenter();
             hitThisSwing.Clear();
+            Vector3? hitPoint = null;
 
             foreach (var collider in Physics.OverlapSphere(center, hitRadius, hitMask, QueryTriggerInteraction.Ignore))
             {
@@ -149,8 +160,14 @@ namespace CoopGame
                 Vector3 direction = Vector3.ProjectOnPlane(target.transform.position - transform.position, Vector3.up);
                 if (direction.sqrMagnitude < 0.0001f) direction = transform.forward;
                 HitRpc(target.NetworkObject, direction.normalized);
+                hitPoint ??= collider.bounds.ClosestPoint(center);
             }
+            if (hitPoint.HasValue) HitSoundRpc(hitPoint.Value);
         }
+
+        /// <summary>The swing landed: the hit sound on every client.</summary>
+        [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
+        void HitSoundRpc(Vector3 point) => SoundManager.PlayImpact(ImpactSound.WrenchHit, point);
 
         Vector3 HitCenter() => transform.position + Vector3.up * hitHeight + transform.forward * hitReach;
 
@@ -209,6 +226,7 @@ namespace CoopGame
             slamVisual = SlamVisual.Impact;
             slamVisualStart = Time.time;
             SlamShockwave.Spawn(impact, slamRadius, WeaponMaterial());
+            SoundManager.PlayImpact(ImpactSound.WrenchSlam, impact);
 
             var rig = ThirdPersonCameraRig.Instance;
             if (rig != null && rig.Target != null)
@@ -228,6 +246,7 @@ namespace CoopGame
 
         Material WeaponMaterial()
         {
+            if (slamMaterial != null) return slamMaterial;
             var weaponRenderer = weaponPivot != null ? weaponPivot.GetComponentInChildren<Renderer>() : null;
             return weaponRenderer != null ? weaponRenderer.sharedMaterial : null;
         }
